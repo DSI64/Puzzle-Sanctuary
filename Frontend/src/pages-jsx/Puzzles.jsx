@@ -46,10 +46,11 @@ function Puzzles() {
       path: "/puzzles/solitaire",
     },
     {
-      name: "",
-      description: "",
+      name: "Color Sort",
+      description: "Sort the colors and solve the puzzle!",
       type: "",
       image: puzzlePlaceholder,
+      path: "/puzzles/ColorSort",
     },
     {
       name: "",
