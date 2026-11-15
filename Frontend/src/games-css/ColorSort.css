@@ -7,9 +7,11 @@
     width: 100%;
     min-height: 100vh;
     padding: 40px 20px;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     background: #f7f4e9;
     box-sizing: border-box;
 }
@@ -23,17 +25,21 @@
     max-width: 1100px;
     min-height: 650px;
     padding: 50px 30px;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     background: #ffffff;
     border: 3px solid #2f3e46;
     border-radius: 18px;
+
     box-sizing: border-box;
 }
 
 .colorSort-menu-content {
     width: 100%;
+
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -45,11 +51,12 @@
 ======================================== */
 
 .colorSort-logo {
+    width: 100%;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 18px;
-    width: 100%;
 }
 
 .colorSort-logo-letters {
@@ -68,9 +75,11 @@
 .colorSort-logo-letter {
     width: 68px;
     height: 68px;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     background: #2f3e46;
     border-radius: 50%;
 }
@@ -110,17 +119,21 @@
     max-width: 510px;
     height: 65px;
     padding: 8px 15px;
+
     display: flex;
     align-items: center;
     overflow: hidden;
+
     background: #2f3e46;
     border: 4px solid #52636b;
     border-radius: 40px;
+
     box-sizing: border-box;
 }
 
 .colorSort-logo-conveyor-track {
     width: 100%;
+
     display: flex;
     justify-content: space-around;
     align-items: center;
@@ -131,11 +144,15 @@
     width: 38px;
     height: 38px;
     flex-shrink: 0;
+
     border-radius: 50%;
+
     box-shadow:
         inset -5px -6px 8px rgba(0, 0, 0, 0.18),
         inset 4px 4px 7px rgba(255, 255, 255, 0.55);
 }
+
+/* Conveyor ball colors */
 
 .colorSort-ball-coral {
     background: linear-gradient(145deg, #ffaaaa, #f45d5d);
@@ -158,13 +175,13 @@
 }
 
 /* ========================================
-   TITLE SCREEN BUTTONS
-   Solitaire-inspired button appearance
+   MAIN MENU BUTTONS
 ======================================== */
 
 .colorSort-menu-buttons {
     width: 100%;
     max-width: 330px;
+
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -208,7 +225,7 @@
     outline-offset: 3px;
 }
 
-/* Primary Play button */
+/* Play button */
 
 .colorSort-play-button {
     background: #4ade80;
@@ -229,6 +246,7 @@
 
 .colorSort-notice {
     margin: -15px 0 0;
+
     color: #405344;
     font-weight: 600;
     text-align: center;
@@ -240,9 +258,10 @@
 
 .colorSort-game {
     width: 100%;
-    max-width: 1100px;
-    min-height: 650px;
-    padding: 40px 30px;
+    max-width: 1150px;
+    min-height: 700px;
+    margin: 0 auto;
+    padding: 35px 30px;
 
     display: flex;
     flex-direction: column;
@@ -251,21 +270,32 @@
 
     background: #ffffff;
     border: 3px solid #2f3e46;
-    border-radius: 18px;
+    border-radius: 20px;
+
+    box-shadow:
+        0 8px 0 #cad2c5,
+        0 14px 28px rgba(47, 62, 70, 0.12);
 
     box-sizing: border-box;
 }
 
+/* ========================================
+   GAME HEADER
+======================================== */
+
 .colorSort-game-header {
     width: 100%;
+
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 5px;
+    justify-content: center;
+    gap: 12px;
 }
 
 .colorSort-game-label {
     margin: 0;
+
     color: #01796f;
     font-size: 14px;
     font-weight: 900;
@@ -274,25 +304,18 @@
 
 .colorSort-game-header h1 {
     margin: 0;
+
     color: #2f3e46;
-    font-size: 42px;
+    font-size: 44px;
     font-weight: 900;
-}
+    letter-spacing: 1px;
 
-.colorSort-move-counter {
-    margin-top: 8px;
-    padding: 8px 20px;
-
-    background: #e7f1e5;
-    border: 2px solid #cad2c5;
-    border-radius: 25px;
-
-    color: #2f3e46;
-    font-size: 16px;
+    text-shadow: 2px 3px 0 #dcebd8;
 }
 
 .colorSort-instructions {
     margin: 0;
+
     color: #405344;
     font-size: 16px;
     font-weight: 600;
@@ -300,47 +323,154 @@
 }
 
 /* ========================================
+   GAME HUD
+======================================== */
+
+.colorSort-game-hud {
+    width: min(560px, 100%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.colorSort-game-stats {
+    flex: 1;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.colorSort-stat {
+    padding: 12px 16px;
+
+    background: #e8f2e3;
+    border: 2px solid #c4d8bc;
+    border-radius: 12px;
+
+    text-align: center;
+}
+
+.colorSort-stat span {
+    display: block;
+    margin-bottom: 4px;
+
+    color: #52796f;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.colorSort-stat strong {
+    display: block;
+
+    color: #2f3e46;
+    font-size: 26px;
+    font-weight: 900;
+}
+
+/* Low time warning */
+
+.colorSort-stat-low-time {
+    background: #ffebe6;
+    border-color: #e76f51;
+}
+
+.colorSort-stat-low-time strong {
+    color: #d94d36;
+    animation: colorSort-timer-pulse 0.8s infinite alternate;
+}
+
+@keyframes colorSort-timer-pulse {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.08);
+    }
+}
+
+/* ========================================
+   PAUSE BUTTON
+======================================== */
+
+.colorSort-pause-button {
+    min-width: 105px;
+    min-height: 65px;
+    padding: 10px 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background: #ffffff;
+    border: 2px solid #cad2c5;
+    border-radius: 12px;
+
+    color: #2f3e46;
+    font-size: 16px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.colorSort-pause-button span {
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.colorSort-pause-button:hover {
+    background: #dde8d5;
+    transform: translateY(-2px);
+}
+
+.colorSort-pause-button:focus-visible {
+    outline: 3px solid #52796f;
+    outline-offset: 3px;
+}
+
+/* ========================================
    GAME BOARD
 ======================================== */
 
 .colorSort-board {
+    position: relative;
+
     width: 100%;
-    min-height: 390px;
-    padding: 25px 15px;
+    min-height: 410px;
+    padding: 35px 20px;
 
     display: flex;
     justify-content: center;
     align-items: center;
 
-    background:
-        radial-gradient(
-            circle at 50% 0%,
-            rgba(255, 255, 255, 0.95),
-            transparent 65%
-        ),
-        linear-gradient(
-            145deg,
-            #f4f7e9,
-            #e4edda
-        );
-
-    border: 3px solid #c6d6bd;
-    border-radius: 16px;
+    background: #edf4e8;
+    border: 3px solid #c4d8bc;
+    border-radius: 20px;
 
     box-shadow:
-        inset 0 5px 15px rgba(47, 62, 70, 0.08),
-        0 8px 0 #d5dfd0,
-        0 12px 20px rgba(47, 62, 70, 0.08);
+        inset 0 3px 8px rgba(47, 62, 70, 0.06),
+        0 6px 0 #d5e2ce;
 
     box-sizing: border-box;
 }
 
 .colorSort-poles {
     width: 100%;
+
     display: flex;
     justify-content: center;
     align-items: flex-end;
-    gap: 28px;
+    flex-wrap: wrap;
+    gap: 24px;
 }
 
 /* ========================================
@@ -349,35 +479,92 @@
 
 .colorSort-pole {
     position: relative;
+
     width: 100px;
     height: 330px;
     padding: 0;
 
-    flex-shrink: 1;
+    flex-shrink: 0;
 
     background: transparent;
     border: none;
+
     cursor: pointer;
 
     transition:
         transform 0.2s ease,
-        filter 0.2s ease;
+        filter 0.2s ease,
+        background 0.2s ease;
 }
 
-.colorSort-pole:hover {
+.colorSort-pole:hover:not(:disabled) {
     transform: translateY(-4px);
 }
 
-.colorSort-pole.selected {
-    transform: translateY(-14px) scale(1.04);
+.colorSort-pole:focus-visible {
+    outline: 3px solid #52796f;
+    outline-offset: 4px;
+    border-radius: 12px;
+}
 
-    filter: drop-shadow(
-        0 0 10px rgba(74, 222, 128, 0.65)
-    );
+.colorSort-pole:disabled {
+    cursor: default;
 }
 
 /* ========================================
-   METALLIC POLE ROD
+   SELECTED POLE
+======================================== */
+
+.colorSort-pole.selected {
+    transform: translateY(-14px) scale(1.06);
+
+    filter: drop-shadow(
+        0 0 8px rgba(74, 222, 128, 0.8)
+    );
+}
+
+/* Selected label */
+
+.colorSort-pole.selected::before {
+    content: "SELECTED";
+
+    position: absolute;
+    top: -25px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    padding: 4px 8px;
+
+    background: #4ade80;
+    border: 2px solid #2f3e46;
+    border-radius: 6px;
+
+    color: #183b2a;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+
+    white-space: nowrap;
+    z-index: 5;
+
+    animation: colorSort-selected-appear 0.18s ease-out;
+}
+
+@keyframes colorSort-selected-appear {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+/* ========================================
+   POLE ROD
 ======================================== */
 
 .colorSort-pole-rod {
@@ -430,7 +617,8 @@
 }
 
 /* ========================================
-   SOLID GLOSSY BALLS
+   GAMEPLAY BALLS
+   Matches the main menu conveyor balls
 ======================================== */
 
 .colorSort-game-ball {
@@ -441,91 +629,72 @@
 
     flex-shrink: 0;
 
-    border: 2px solid rgba(255, 255, 255, 0.55);
+    border: none;
     border-radius: 50%;
 
     box-sizing: border-box;
 
     box-shadow:
-        inset -9px -11px 14px rgba(0, 0, 0, 0.22),
-        inset 5px 5px 10px rgba(255, 255, 255, 0.65),
-        0 4px 6px rgba(0, 0, 0, 0.18);
+        inset -5px -6px 8px rgba(0, 0, 0, 0.18),
+        inset 4px 4px 7px rgba(255, 255, 255, 0.55);
 
-    transition:
-        filter 0.2s ease,
-        transform 0.2s ease;
+    transition: transform 0.2s ease;
 }
 
-/* Glossy highlight */
+/* Remove separate glossy highlight */
 
 .colorSort-game-ball::before {
-    content: "";
-
-    position: absolute;
-    top: 8px;
-    left: 11px;
-
-    width: 17px;
-    height: 10px;
-
-    background: rgba(255, 255, 255, 0.85);
-
-    border-radius: 50%;
-
-    box-shadow:
-        0 0 5px rgba(255, 255, 255, 0.35);
-
-    transform: rotate(-35deg);
+    display: none;
 }
 
-/* Coral */
+/* Main five colors */
 
 .colorSort-game-ball.colorSort-ball-coral {
-    background: radial-gradient(
-        circle at 30% 25%,
-        #ffb5b5,
-        #ff6969 50%,
-        #d93636 100%
-    );
+    background: linear-gradient(145deg, #ffaaaa, #f45d5d);
 }
-
-/* Yellow */
 
 .colorSort-game-ball.colorSort-ball-yellow {
-    background: radial-gradient(
-        circle at 30% 25%,
-        #fff8bd,
-        #ffdf43 50%,
-        #d9a900 100%
-    );
+    background: linear-gradient(145deg, #fff1a6, #f5c928);
 }
-
-/* Pink */
 
 .colorSort-game-ball.colorSort-ball-pink {
-    background: radial-gradient(
-        circle at 30% 25%,
-        #ffd4ef,
-        #f58acb 50%,
-        #cc4b99 100%
-    );
+    background: linear-gradient(145deg, #ffc0e6, #ec72b9);
 }
-
-/* Blue */
 
 .colorSort-game-ball.colorSort-ball-blue {
-    background: radial-gradient(
-        circle at 30% 25%,
-        #c8eaff,
-        #68baff 50%,
-        #2878c9 100%
-    );
+    background: linear-gradient(145deg, #b2e0ff, #4c9de0);
 }
 
-/* Selected ball brightness */
+.colorSort-game-ball.colorSort-ball-green {
+    background: linear-gradient(145deg, #a6ffc0, #38b96a);
+}
+
+/* Additional colors */
+
+.colorSort-game-ball.colorSort-ball-purple {
+    background: linear-gradient(145deg, #d9baff, #9361db);
+}
+
+.colorSort-game-ball.colorSort-ball-orange {
+    background: linear-gradient(145deg, #ffd0a0, #f28a32);
+}
+
+.colorSort-game-ball.colorSort-ball-teal {
+    background: linear-gradient(145deg, #a9f4eb, #31b9a9);
+}
+
+.colorSort-game-ball.colorSort-ball-red {
+    background: linear-gradient(145deg, #ffaaaa, #e34b58);
+}
+
+.colorSort-game-ball.colorSort-ball-indigo {
+    background: linear-gradient(145deg, #b9c1ff, #5865c9);
+}
+
+/* Selected balls become slightly brighter */
 
 .colorSort-pole.selected .colorSort-game-ball {
-    filter: brightness(1.12);
+    filter: brightness(1.08);
 }
 
 /* ========================================
@@ -567,29 +736,21 @@
 
 .colorSort-pole.complete {
     filter: drop-shadow(
-        0 0 8px rgba(74, 222, 128, 0.45)
+        0 0 8px rgba(74, 222, 128, 0.35)
     );
 }
 
 .colorSort-pole.complete .colorSort-pole-base {
-    background: linear-gradient(
-        180deg,
-        #bbf7d0,
-        #4ade80,
-        #16a34a
-    );
-
+    background: #4ade80;
     border-color: #15803d;
 
     box-shadow:
         0 4px 0 #15803d,
-        0 0 12px rgba(74, 222, 128, 0.5),
-        inset 0 2px 3px rgba(255, 255, 255, 0.65);
+        inset 0 2px 3px rgba(255, 255, 255, 0.35);
 }
 
 /* ========================================
    IN-GAME BUTTONS
-   Solitaire-inspired styling
 ======================================== */
 
 .colorSort-game-controls {
@@ -602,7 +763,6 @@
 .colorSort-control-button {
     min-width: 145px;
     min-height: 52px;
-
     padding: 12px 22px;
 
     display: flex;
@@ -639,30 +799,204 @@
 }
 
 /* ========================================
-   COMPLETION MESSAGE
+   PAUSE AND STAGE OVERLAYS
 ======================================== */
 
-.colorSort-completion {
-    width: 100%;
+.colorSort-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(47, 62, 70, 0.58);
+    border-radius: 16px;
+
+    box-sizing: border-box;
+}
+
+.colorSort-overlay-card {
+    width: min(440px, 100%);
+    padding: 32px 26px;
 
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 14px;
+
+    background: #ffffff;
+    border: 3px solid #2f3e46;
+    border-radius: 18px;
 
     text-align: center;
+
+    box-shadow: 0 7px 0 rgba(47, 62, 70, 0.2);
+
+    animation: colorSort-overlay-appear 0.25s ease-out;
 }
 
-.colorSort-completion h2 {
+.colorSort-overlay-label {
     margin: 0;
+
     color: #01796f;
-    font-size: 30px;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
 }
 
-.colorSort-completion p {
+.colorSort-overlay-card h2 {
     margin: 0;
+
+    color: #2f3e46;
+    font-size: 32px;
+    font-weight: 900;
+}
+
+.colorSort-overlay-card > p:not(.colorSort-overlay-label) {
+    margin: 0;
+
     color: #405344;
+    font-size: 15px;
     font-weight: 600;
+    line-height: 1.5;
+}
+
+.colorSort-overlay-actions {
+    width: 100%;
+    margin-top: 8px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ========================================
+   STAGE COMPLETE BONUS
+======================================== */
+
+.colorSort-bonus-display {
+    width: 100%;
+    margin-top: 8px;
+    padding: 18px 12px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    background: #e2f5df;
+    border: 2px solid #9bd49a;
+    border-radius: 14px;
+
+    box-sizing: border-box;
+}
+
+.colorSort-bonus-display span {
+    color: #356b47;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.colorSort-bonus-display strong {
+    color: #168344;
+    font-size: 42px;
+    font-weight: 900;
+}
+
+/* Remaining time */
+
+.colorSort-time-total {
+    width: 100%;
+    padding: 12px 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #f4f6f1;
+    border: 2px solid #d5dfd0;
+    border-radius: 10px;
+
+    box-sizing: border-box;
+}
+
+.colorSort-time-total span {
+    color: #405344;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.colorSort-time-total strong {
+    color: #2f3e46;
+    font-size: 22px;
+    font-weight: 900;
+}
+
+/* Continue button */
+
+.colorSort-continue-button {
+    width: 100%;
+    margin-top: 6px;
+}
+
+/* ========================================
+   GAME OVER SCREEN
+======================================== */
+
+.colorSort-final-stats {
+    width: 100%;
+    margin-top: 8px;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.colorSort-final-stats > div {
+    padding: 14px 8px;
+
+    background: #f1f5ed;
+    border: 2px solid #d5dfd0;
+    border-radius: 10px;
+}
+
+.colorSort-final-stats span {
+    display: block;
+
+    color: #52796f;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.colorSort-final-stats strong {
+    display: block;
+    margin-top: 5px;
+
+    color: #2f3e46;
+    font-size: 24px;
+    font-weight: 900;
+}
+
+/* ========================================
+   OVERLAY ANIMATION
+======================================== */
+
+@keyframes colorSort-overlay-appear {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 /* ========================================
@@ -702,12 +1036,24 @@
         height: 32px;
     }
 
+    /* Game */
+
     .colorSort-game {
-        padding: 30px 15px;
+        min-height: 600px;
+        padding: 25px 15px;
+    }
+
+    .colorSort-game-header h1 {
+        font-size: 36px;
+    }
+
+    .colorSort-board {
+        min-height: 350px;
+        padding: 25px 10px;
     }
 
     .colorSort-poles {
-        gap: 12px;
+        gap: 16px;
     }
 
     .colorSort-pole {
@@ -731,7 +1077,51 @@
     .colorSort-pole-base {
         width: 72px;
     }
+
+    /* Selected label */
+
+    .colorSort-pole.selected::before {
+        top: -23px;
+        font-size: 9px;
+    }
 }
+
+/* ========================================
+   SMALL MOBILE SCREENS
+======================================== */
+
+@media (max-width: 600px) {
+    .colorSort-game {
+        padding: 20px 12px;
+        gap: 18px;
+    }
+
+    .colorSort-game-hud {
+        flex-wrap: wrap;
+    }
+
+    .colorSort-game-stats {
+        width: 100%;
+        flex-basis: 100%;
+    }
+
+    .colorSort-pause-button {
+        width: 100%;
+        min-height: 46px;
+    }
+
+    .colorSort-overlay-card {
+        padding: 25px 18px;
+    }
+
+    .colorSort-overlay-card h2 {
+        font-size: 27px;
+    }
+}
+
+/* ========================================
+   VERY SMALL SCREENS
+======================================== */
 
 @media (max-width: 480px) {
     .colorSort-page {
@@ -775,9 +1165,10 @@
         font-size: 18px;
     }
 
+    /* Game */
+
     .colorSort-game {
-        padding: 25px 10px;
-        gap: 18px;
+        padding: 20px 10px;
     }
 
     .colorSort-game-header h1 {
@@ -786,11 +1177,11 @@
 
     .colorSort-board {
         min-height: 330px;
-        padding: 15px 5px;
+        padding: 20px 5px;
     }
 
     .colorSort-poles {
-        gap: 5px;
+        gap: 10px;
     }
 
     .colorSort-pole {
@@ -813,13 +1204,6 @@
         height: 43px;
     }
 
-    .colorSort-game-ball::before {
-        top: 7px;
-        left: 9px;
-        width: 11px;
-        height: 6px;
-    }
-
     .colorSort-pole-base {
         width: 54px;
         height: 12px;
@@ -828,5 +1212,27 @@
     .colorSort-control-button {
         min-width: 120px;
         padding: 12px 14px;
+    }
+
+    .colorSort-stat {
+        padding: 10px;
+    }
+
+    .colorSort-stat span {
+        font-size: 12px;
+    }
+
+    .colorSort-stat strong {
+        font-size: 23px;
+    }
+
+    .colorSort-final-stats {
+        gap: 8px;
+    }
+
+    .colorSort-pole.selected::before {
+        top: -21px;
+        padding: 3px 6px;
+        font-size: 8px;
     }
 }

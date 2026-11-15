@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "../games-css/ColorSort.css";
 
 const ballColors = [
@@ -28,8 +28,35 @@ const logoRows = [
     ],
 ];
 
-const GAME_COLORS = ["coral", "yellow", "pink", "blue"];
+const GAME_COLORS = [
+    "coral",
+    "yellow",
+    "pink",
+    "blue",
+    "green",
+    "purple",
+    "orange",
+    "teal",
+    "red",
+    "indigo",
+];
+
 const BALLS_PER_POLE = 4;
+const TIME_ATTACK_START_TIME = 60;
+const TIME_ATTACK_MAX_TIME = 120;
+
+function getColorCountForLevel(level) {
+    if (level <= 5) return 3;
+    if (level <= 10) return 4;
+    if (level <= 20) return 5;
+    if (level <= 30) return 6;
+    if (level <= 40) return 7;
+
+    return Math.min(
+        GAME_COLORS.length,
+        8 + Math.floor((level - 41) / 10)
+    );
+}
 
 function shuffleArray(array) {
     const shuffled = [...array];
@@ -51,20 +78,22 @@ function isPuzzleSolved(poles) {
     );
 }
 
-function createPuzzle() {
-    const balls = GAME_COLORS.flatMap((color) =>
+function createPuzzle(level) {
+    const colorCount = getColorCountForLevel(level);
+    const levelColors = GAME_COLORS.slice(0, colorCount);
+
+    const balls = levelColors.flatMap((color) =>
         Array(BALLS_PER_POLE).fill(color)
     );
 
     let shuffledBalls;
     let poles;
 
-    // Avoid starting with an already completed pole.
     do {
         shuffledBalls = shuffleArray(balls);
         poles = [];
 
-        for (let i = 0; i < GAME_COLORS.length; i++) {
+        for (let i = 0; i < levelColors.length; i++) {
             poles.push(
                 shuffledBalls.slice(
                     i * BALLS_PER_POLE,
@@ -75,15 +104,20 @@ function createPuzzle() {
     } while (
         poles.some(
             (pole) =>
+                pole.length === BALLS_PER_POLE &&
                 pole.every((ball) => ball === pole[0])
         )
     );
 
-    // Two empty poles for extra sorting space.
+    // Two empty poles are available on every stage.
     poles.push([]);
     poles.push([]);
 
     return poles;
+}
+
+function getTimeAttackBonus(elapsedSeconds) {
+    return Math.max(2, 12 - Math.floor(elapsedSeconds / 5));
 }
 
 function ColorSortLogo() {
@@ -120,28 +154,120 @@ function ColorSortLogo() {
 export default function ColorSort() {
     const [screen, setScreen] = useState("menu");
     const [notice, setNotice] = useState("");
+
     const [poles, setPoles] = useState([]);
     const [selectedPole, setSelectedPole] = useState(null);
+
+    const [level, setLevel] = useState(1);
     const [moves, setMoves] = useState(0);
+    const [totalMoves, setTotalMoves] = useState(0);
+    const [levelsCompleted, setLevelsCompleted] = useState(0);
+
+    const [timeRemaining, setTimeRemaining] = useState(
+        TIME_ATTACK_START_TIME
+    );
+
+    const [gameOver, setGameOver] = useState(false);
+    const [isPaused, setIsPaused] = useState(false);
+    const [stageComplete, setStageComplete] = useState(false);
+
+    const [lastBonus, setLastBonus] = useState(0);
+    const [lastCompletedLevel, setLastCompletedLevel] = useState(null);
+    const [pendingNextLevel, setPendingNextLevel] = useState(null);
+
+    // Tracks how long the current stage has been active.
+    const levelStartTimeRef = useRef(Date.now());
+
+    // Used to exclude paused time from the stage completion bonus.
+    const pauseStartedAtRef = useRef(null);
 
     const startGame = () => {
-        setPoles(createPuzzle());
+        const startingLevel = 1;
+
+        setPoles(createPuzzle(startingLevel));
         setSelectedPole(null);
+
+        setLevel(startingLevel);
         setMoves(0);
+        setTotalMoves(0);
+        setLevelsCompleted(0);
+
+        setTimeRemaining(TIME_ATTACK_START_TIME);
+
+        setGameOver(false);
+        setIsPaused(false);
+        setStageComplete(false);
+
+        setLastBonus(0);
+        setLastCompletedLevel(null);
+        setPendingNextLevel(null);
+
+        pauseStartedAtRef.current = null;
+        levelStartTimeRef.current = Date.now();
+
         setNotice("");
         setScreen("game");
     };
 
     const restartGame = () => {
-        setPoles(createPuzzle());
+        setPoles(createPuzzle(level));
         setSelectedPole(null);
         setMoves(0);
+
+        setIsPaused(false);
+        setStageComplete(false);
+        setPendingNextLevel(null);
+
+        pauseStartedAtRef.current = null;
+        levelStartTimeRef.current = Date.now();
     };
 
     const returnToMenu = () => {
         setSelectedPole(null);
+        setIsPaused(false);
+        setStageComplete(false);
         setNotice("");
         setScreen("menu");
+    };
+
+    const pauseGame = () => {
+        if (gameOver || stageComplete || isPaused) return;
+
+        pauseStartedAtRef.current = Date.now();
+        setIsPaused(true);
+        setSelectedPole(null);
+    };
+
+    const resumeGame = () => {
+        if (!isPaused) return;
+
+        // Move the stage start time forward by the paused duration.
+        // This prevents pause time from reducing the time bonus.
+        if (pauseStartedAtRef.current !== null) {
+            const pausedDuration =
+                Date.now() - pauseStartedAtRef.current;
+
+            levelStartTimeRef.current += pausedDuration;
+        }
+
+        pauseStartedAtRef.current = null;
+        setIsPaused(false);
+    };
+
+    const continueToNextStage = () => {
+        if (pendingNextLevel === null) return;
+
+        const nextLevel = pendingNextLevel;
+
+        setLevel(nextLevel);
+        setPoles(createPuzzle(nextLevel));
+        setSelectedPole(null);
+        setMoves(0);
+
+        setStageComplete(false);
+        setPendingNextLevel(null);
+
+        levelStartTimeRef.current = Date.now();
     };
 
     const handleMenuClick = (option) => {
@@ -149,7 +275,15 @@ export default function ColorSort() {
     };
 
     const handlePoleClick = (poleIndex) => {
-        if (isPuzzleSolved(poles)) return;
+        if (
+            gameOver ||
+            isPaused ||
+            stageComplete ||
+            timeRemaining <= 0 ||
+            poles.length === 0
+        ) {
+            return;
+        }
 
         // Select a pole containing balls.
         if (selectedPole === null) {
@@ -159,7 +293,7 @@ export default function ColorSort() {
             return;
         }
 
-        // Clicking the selected pole cancels selection.
+        // Clicking the selected pole cancels the selection.
         if (selectedPole === poleIndex) {
             setSelectedPole(null);
             return;
@@ -175,7 +309,6 @@ export default function ColorSort() {
 
         const movingBall = sourcePole[sourcePole.length - 1];
 
-        // Check destination capacity and color.
         const canMove =
             destinationPole.length < BALLS_PER_POLE &&
             (destinationPole.length === 0 ||
@@ -191,12 +324,69 @@ export default function ColorSort() {
         updatedPoles[selectedPole].pop();
         updatedPoles[poleIndex].push(movingBall);
 
-        setPoles(updatedPoles);
-        setMoves((previousMoves) => previousMoves + 1);
         setSelectedPole(null);
+        setTotalMoves((previousMoves) => previousMoves + 1);
+        setMoves((previousMoves) => previousMoves + 1);
+
+        if (isPuzzleSolved(updatedPoles)) {
+            const elapsedSeconds = Math.floor(
+                (Date.now() - levelStartTimeRef.current) / 1000
+            );
+
+            const bonusTime = getTimeAttackBonus(elapsedSeconds);
+            const completedLevel = level;
+            const nextLevel = level + 1;
+
+            setLevelsCompleted((previousLevels) => previousLevels + 1);
+
+            setLastCompletedLevel(completedLevel);
+            setLastBonus(bonusTime);
+            setPendingNextLevel(nextLevel);
+
+            // Add the bonus now, but do not start the next stage yet.
+            setTimeRemaining((remaining) =>
+                Math.min(TIME_ATTACK_MAX_TIME, remaining + bonusTime)
+            );
+
+            // Show the completion screen and freeze the countdown.
+            setStageComplete(true);
+            return;
+        }
+
+        setPoles(updatedPoles);
     };
 
-    const gameWon = poles.length > 0 && isPuzzleSolved(poles);
+    // Countdown runs only during active gameplay.
+    useEffect(() => {
+        if (
+            screen !== "game" ||
+            gameOver ||
+            isPaused ||
+            stageComplete
+        ) {
+            return undefined;
+        }
+
+        if (timeRemaining <= 0) {
+            setGameOver(true);
+            setSelectedPole(null);
+            return undefined;
+        }
+
+        const countdown = setTimeout(() => {
+            setTimeRemaining((remaining) =>
+                Math.max(0, remaining - 1)
+            );
+        }, 1000);
+
+        return () => clearTimeout(countdown);
+    }, [
+        screen,
+        gameOver,
+        isPaused,
+        stageComplete,
+        timeRemaining,
+    ]);
 
     return (
         <div className="colorSort-page">
@@ -253,13 +443,40 @@ export default function ColorSort() {
 
                         <h1>Color Sort</h1>
 
-                        <div className="colorSort-move-counter">
-                            Moves: <strong>{moves}</strong>
+                        <div className="colorSort-game-hud">
+                            <div className="colorSort-game-stats">
+                                <div
+                                    className={`colorSort-stat ${
+                                        timeRemaining <= 10
+                                            ? "colorSort-stat-low-time"
+                                            : ""
+                                    }`}
+                                >
+                                    <span>Time Left</span>
+                                    <strong>{timeRemaining}s</strong>
+                                </div>
+
+                                <div className="colorSort-stat">
+                                    <span>Moves</span>
+                                    <strong>{moves}</strong>
+                                </div>
+                            </div>
+
+                            {!gameOver && !stageComplete && !isPaused && (
+                                <button
+                                    type="button"
+                                    className="colorSort-pause-button"
+                                    onClick={pauseGame}
+                                >
+                                    <span aria-hidden="true">Ⅱ</span>
+                                    Pause
+                                </button>
+                            )}
                         </div>
                     </header>
 
                     <p className="colorSort-instructions">
-                        Sort the balls so each pole contains only one color.
+                        Sort each color into its own pole before time runs out.
                     </p>
 
                     <div className="colorSort-board">
@@ -274,11 +491,17 @@ export default function ColorSort() {
                                 return (
                                     <button
                                         key={poleIndex}
+                                        type="button"
                                         className={`colorSort-pole ${
                                             isSelected ? "selected" : ""
                                         } ${isComplete ? "complete" : ""}`}
                                         onClick={() => handlePoleClick(poleIndex)}
                                         aria-label={`Pole ${poleIndex + 1}, ${pole.length} balls`}
+                                        disabled={
+                                            gameOver ||
+                                            isPaused ||
+                                            stageComplete
+                                        }
                                     >
                                         <span className="colorSort-pole-rod" />
 
@@ -296,40 +519,149 @@ export default function ColorSort() {
                                 );
                             })}
                         </div>
+
+                        {/* PAUSE SCREEN */}
+                        {isPaused && !gameOver && (
+                            <div
+                                className="colorSort-overlay"
+                                role="dialog"
+                                aria-modal="true"
+                                aria-labelledby="colorSort-pause-title"
+                            >
+                                <section className="colorSort-overlay-card">
+                                    <p className="colorSort-overlay-label">
+                                        TAKE A BREATHER
+                                    </p>
+
+                                    <h2 id="colorSort-pause-title">
+                                        Game Paused
+                                    </h2>
+
+                                    <p>
+                                        Your time is safe. Resume whenever
+                                        you're ready!
+                                    </p>
+
+                                    <div className="colorSort-overlay-actions">
+                                        <button
+                                            type="button"
+                                            className="colorSort-control-button colorSort-play-button"
+                                            onClick={resumeGame}
+                                        >
+                                            Resume
+                                        </button>
+
+                                        <button
+                                            type="button"
+                                            className="colorSort-control-button"
+                                            onClick={returnToMenu}
+                                        >
+                                            Main Menu
+                                        </button>
+                                    </div>
+                                </section>
+                            </div>
+                        )}
+
+                        {/* STAGE COMPLETE SCREEN */}
+                        {stageComplete && !gameOver && (
+                            <div
+                                className="colorSort-overlay"
+                                role="dialog"
+                                aria-modal="true"
+                                aria-labelledby="colorSort-stage-title"
+                            >
+                                <section className="colorSort-overlay-card colorSort-stage-card">
+                                    <p className="colorSort-overlay-label">
+                                        STAGE {lastCompletedLevel}
+                                    </p>
+
+                                    <h2 id="colorSort-stage-title">
+                                        Stage Complete!
+                                    </h2>
+
+                                    <p>
+                                        Great job! You sorted every ball.
+                                    </p>
+
+                                    <div className="colorSort-bonus-display">
+                                        <span>Time Gained</span>
+                                        <strong>+{lastBonus}s</strong>
+                                    </div>
+
+                                    <div className="colorSort-time-total">
+                                        <span>Time Remaining</span>
+                                        <strong>{timeRemaining}s</strong>
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        className="colorSort-control-button colorSort-play-button colorSort-continue-button"
+                                        onClick={continueToNextStage}
+                                    >
+                                        Continue to Stage {pendingNextLevel}
+                                    </button>
+                                </section>
+                            </div>
+                        )}
+
+                        {/* GAME OVER SCREEN */}
+                        {gameOver && (
+                            <div
+                                className="colorSort-overlay"
+                                role="dialog"
+                                aria-modal="true"
+                                aria-labelledby="colorSort-game-over-title"
+                            >
+                                <section className="colorSort-overlay-card colorSort-game-over-card">
+                                    <p className="colorSort-overlay-label">
+                                        TIME'S UP!
+                                    </p>
+
+                                    <h2 id="colorSort-game-over-title">
+                                        Run Complete!
+                                    </h2>
+
+                                    <p>
+                                        You cleared <strong>{levelsCompleted}</strong>{" "}
+                                        {levelsCompleted === 1 ? "stage" : "stages"}.
+                                    </p>
+
+                                    <div className="colorSort-final-stats">
+                                        <div>
+                                            <span>Highest stage reached</span>
+                                            <strong>{level}</strong>
+                                        </div>
+
+                                        <div>
+                                            <span>Total moves</span>
+                                            <strong>{totalMoves}</strong>
+                                        </div>
+                                    </div>
+
+                                    <div className="colorSort-overlay-actions">
+                                        <button
+                                            type="button"
+                                            className="colorSort-control-button colorSort-play-button"
+                                            onClick={startGame}
+                                        >
+                                            Play Again
+                                        </button>
+
+                                        <button
+                                            type="button"
+                                            className="colorSort-control-button"
+                                            onClick={returnToMenu}
+                                        >
+                                            Main Menu
+                                        </button>
+                                    </div>
+                                </section>
+                            </div>
+                        )}
                     </div>
 
-                    {gameWon && (
-                        <div className="colorSort-completion">
-                            <h2>Great Job!</h2>
-                            <p>You sorted all the balls!</p>
-                            <p>Total Moves: {moves}</p>
 
-                            <button
-                                className="colorSort-control-button colorSort-play-button"
-                                onClick={startGame}
-                            >
-                                Play Again
-                            </button>
-                        </div>
-                    )}
-
-                    {!gameWon && (
-                        <div className="colorSort-game-controls">
-                            <button
-                                className="colorSort-control-button"
-                                onClick={restartGame}
-                            >
-                                Restart
-                            </button>
-
-                            <button
-                                className="colorSort-control-button"
-                                onClick={returnToMenu}
-                            >
-                                Main Menu
-                            </button>
-                        </div>
-                    )}
                 </main>
             )}
         </div>
