@@ -7,6 +7,7 @@ import mazeIcon from "../assets/maze-icon.png";
 import sudokuIcon from "../assets/sudoku-icon.png";
 import game2048 from "../assets/2048icon.svg";
 import solitaire from "../assets/solitaire.png";
+import colorSort from "../assets/colorSort.png";
 
 function Puzzles() {
   const puzzles = [ //Gives the name, desciption, and the type of puzzle game it is
@@ -49,7 +50,7 @@ function Puzzles() {
       name: "Color Sort",
       description: "Sort the colors and solve the puzzle!",
       type: "",
-      image: puzzlePlaceholder,
+      image: colorSort,
       path: "/puzzles/ColorSort",
     },
     {
