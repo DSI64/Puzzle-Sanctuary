@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 import "../games-css/ColorSort.css";
 
@@ -44,6 +43,7 @@ const GAME_COLORS = [
 const BALLS_PER_POLE = 4;
 const TIME_ATTACK_START_TIME = 60;
 const TIME_ATTACK_MAX_TIME = 120;
+const HIGH_SCORE_STORAGE_KEY = "colorSortHighScores";
 
 function getColorCountForLevel(level) {
     if (level <= 5) return 3;
@@ -120,6 +120,32 @@ function getTimeAttackBonus(elapsedSeconds) {
     return Math.max(2, 12 - Math.floor(elapsedSeconds / 5));
 }
 
+function loadHighScores() {
+    try {
+        const savedScores = localStorage.getItem(HIGH_SCORE_STORAGE_KEY);
+        return savedScores ? JSON.parse(savedScores) : [];
+    } catch (error) {
+        console.error("Could not load Color Sort high scores:", error);
+        return [];
+    }
+}
+
+function sortHighScores(scores) {
+    return [...scores]
+        .sort((a, b) => {
+            if (b.stages !== a.stages) {
+                return b.stages - a.stages;
+            }
+
+            if (b.highestStage !== a.highestStage) {
+                return b.highestStage - a.highestStage;
+            }
+
+            return a.moves - b.moves;
+        })
+        .slice(0, 10);
+}
+
 function ColorSortLogo() {
     return (
         <div className="colorSort-logo" aria-label="Color Sort">
@@ -153,7 +179,6 @@ function ColorSortLogo() {
 
 export default function ColorSort() {
     const [screen, setScreen] = useState("menu");
-    const [notice, setNotice] = useState("");
 
     const [poles, setPoles] = useState([]);
     const [selectedPole, setSelectedPole] = useState(null);
@@ -175,11 +200,16 @@ export default function ColorSort() {
     const [lastCompletedLevel, setLastCompletedLevel] = useState(null);
     const [pendingNextLevel, setPendingNextLevel] = useState(null);
 
+    const [highScores, setHighScores] = useState(loadHighScores);
+
     // Tracks how long the current stage has been active.
     const levelStartTimeRef = useRef(Date.now());
 
     // Used to exclude paused time from the stage completion bonus.
     const pauseStartedAtRef = useRef(null);
+
+    // Prevents the same run from being saved more than once.
+    const highScoreSavedRef = useRef(false);
 
     const startGame = () => {
         const startingLevel = 1;
@@ -191,7 +221,6 @@ export default function ColorSort() {
         setMoves(0);
         setTotalMoves(0);
         setLevelsCompleted(0);
-
         setTimeRemaining(TIME_ATTACK_START_TIME);
 
         setGameOver(false);
@@ -202,31 +231,17 @@ export default function ColorSort() {
         setLastCompletedLevel(null);
         setPendingNextLevel(null);
 
+        highScoreSavedRef.current = false;
         pauseStartedAtRef.current = null;
         levelStartTimeRef.current = Date.now();
 
-        setNotice("");
         setScreen("game");
-    };
-
-    const restartGame = () => {
-        setPoles(createPuzzle(level));
-        setSelectedPole(null);
-        setMoves(0);
-
-        setIsPaused(false);
-        setStageComplete(false);
-        setPendingNextLevel(null);
-
-        pauseStartedAtRef.current = null;
-        levelStartTimeRef.current = Date.now();
     };
 
     const returnToMenu = () => {
         setSelectedPole(null);
         setIsPaused(false);
         setStageComplete(false);
-        setNotice("");
         setScreen("menu");
     };
 
@@ -241,8 +256,7 @@ export default function ColorSort() {
     const resumeGame = () => {
         if (!isPaused) return;
 
-        // Move the stage start time forward by the paused duration.
-        // This prevents pause time from reducing the time bonus.
+        // Exclude paused time from the stage completion bonus.
         if (pauseStartedAtRef.current !== null) {
             const pausedDuration =
                 Date.now() - pauseStartedAtRef.current;
@@ -266,12 +280,7 @@ export default function ColorSort() {
 
         setStageComplete(false);
         setPendingNextLevel(null);
-
         levelStartTimeRef.current = Date.now();
-    };
-
-    const handleMenuClick = (option) => {
-        setNotice(`${option} will be added later.`);
     };
 
     const handlePoleClick = (poleIndex) => {
@@ -290,6 +299,7 @@ export default function ColorSort() {
             if (poles[poleIndex].length > 0) {
                 setSelectedPole(poleIndex);
             }
+
             return;
         }
 
@@ -338,7 +348,6 @@ export default function ColorSort() {
             const nextLevel = level + 1;
 
             setLevelsCompleted((previousLevels) => previousLevels + 1);
-
             setLastCompletedLevel(completedLevel);
             setLastBonus(bonusTime);
             setPendingNextLevel(nextLevel);
@@ -355,6 +364,42 @@ export default function ColorSort() {
 
         setPoles(updatedPoles);
     };
+
+    // Save each completed run once the timer expires.
+    useEffect(() => {
+        if (!gameOver || highScoreSavedRef.current) return;
+
+        highScoreSavedRef.current = true;
+
+        // Only add runs that completed at least one stage.
+        if (levelsCompleted < 1) return;
+
+        const newScore = {
+            id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+            stages: levelsCompleted,
+            highestStage: level,
+            moves: totalMoves,
+            date: new Date().toLocaleDateString(),
+        };
+
+        setHighScores((previousScores) => {
+            const updatedScores = sortHighScores([
+                ...previousScores,
+                newScore,
+            ]);
+
+            try {
+                localStorage.setItem(
+                    HIGH_SCORE_STORAGE_KEY,
+                    JSON.stringify(updatedScores)
+                );
+            } catch (error) {
+                console.error("Could not save Color Sort high scores:", error);
+            }
+
+            return updatedScores;
+        });
+    }, [gameOver, levelsCompleted, level, totalMoves]);
 
     // Countdown runs only during active gameplay.
     useEffect(() => {
@@ -390,6 +435,7 @@ export default function ColorSort() {
 
     return (
         <div className="colorSort-page">
+            {/* MAIN MENU */}
             {screen === "menu" && (
                 <main className="colorSort-menu">
                     <div className="colorSort-menu-content">
@@ -397,6 +443,7 @@ export default function ColorSort() {
 
                         <div className="colorSort-menu-buttons">
                             <button
+                                type="button"
                                 className="colorSort-menu-button colorSort-play-button"
                                 onClick={startGame}
                             >
@@ -404,36 +451,85 @@ export default function ColorSort() {
                             </button>
 
                             <button
+                                type="button"
                                 className="colorSort-menu-button"
-                                onClick={() => handleMenuClick("High Scores")}
+                                onClick={() => setScreen("highScores")}
                             >
                                 High Scores
                             </button>
-
-                            <button
-                                className="colorSort-menu-button"
-                                onClick={() => handleMenuClick("Options")}
-                            >
-                                Options
-                            </button>
-
-                            <button
-                                className="colorSort-menu-button"
-                                onClick={() => handleMenuClick("How to Play")}
-                            >
-                                How to Play
-                            </button>
                         </div>
-
-                        {notice && (
-                            <p className="colorSort-notice" role="status">
-                                {notice}
-                            </p>
-                        )}
                     </div>
                 </main>
             )}
 
+            {/* HIGH SCORES */}
+            {screen === "highScores" && (
+                <main className="colorSort-menu colorSort-highScores-menu">
+                    <div className="colorSort-menu-content colorSort-highScores-content">
+                        <div className="colorSort-highScores-heading">
+                            <p className="colorSort-highScores-label">
+                                TIME ATTACK
+                            </p>
+                            <h1>High Scores</h1>
+                            <p>
+                                Your best runs are ranked by stages completed.
+                            </p>
+                        </div>
+
+                        {highScores.length === 0 ? (
+                            <div className="colorSort-no-scores">
+                                <span className="colorSort-no-scores-icon" aria-hidden="true">
+                                    ★
+                                </span>
+                                <h2>No Scores Yet</h2>
+                                <p>
+                                    Complete a Time Attack run to add your
+                                    first score to the leaderboard.
+                                </p>
+                            </div>
+                        ) : (
+                            <div className="colorSort-highScores-table">
+                                <div className="colorSort-score-row colorSort-score-header">
+                                    <span>Rank</span>
+                                    <span>Stages</span>
+                                    <span>Highest Stage</span>
+                                    <span>Moves</span>
+                                    <span>Date</span>
+                                </div>
+
+                                {highScores.map((score, index) => (
+                                    <div
+                                        className={`colorSort-score-row ${
+                                            index === 0
+                                                ? "colorSort-score-first"
+                                                : ""
+                                        }`}
+                                        key={score.id}
+                                    >
+                                        <span className="colorSort-score-rank">
+                                            {index + 1}
+                                        </span>
+                                        <span>{score.stages}</span>
+                                        <span>{score.highestStage}</span>
+                                        <span>{score.moves}</span>
+                                        <span>{score.date}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+
+                        <button
+                            type="button"
+                            className="colorSort-control-button colorSort-play-button colorSort-highScores-back"
+                            onClick={() => setScreen("menu")}
+                        >
+                            Back to Menu
+                        </button>
+                    </div>
+                </main>
+            )}
+
+            {/* GAME */}
             {screen === "game" && (
                 <main className="colorSort-game">
                     <header className="colorSort-game-header">
@@ -483,7 +579,6 @@ export default function ColorSort() {
                         <div className="colorSort-poles">
                             {poles.map((pole, poleIndex) => {
                                 const isSelected = selectedPole === poleIndex;
-
                                 const isComplete =
                                     pole.length === BALLS_PER_POLE &&
                                     pole.every((ball) => ball === pole[0]);
@@ -660,8 +755,6 @@ export default function ColorSort() {
                             </div>
                         )}
                     </div>
-
-
                 </main>
             )}
         </div>

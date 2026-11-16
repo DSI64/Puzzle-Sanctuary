@@ -1,4 +1,3 @@
-
 /* ========================================
    COLOR SORT PAGE
 ======================================== */
@@ -205,7 +204,6 @@
     font-weight: 800;
 
     cursor: pointer;
-
     transition:
         background 0.2s ease,
         border-color 0.2s ease,
@@ -225,8 +223,6 @@
     outline-offset: 3px;
 }
 
-/* Play button */
-
 .colorSort-play-button {
     background: #4ade80;
     border-color: #4ade80;
@@ -244,12 +240,141 @@
     outline-offset: 3px;
 }
 
-.colorSort-notice {
-    margin: -15px 0 0;
+/* ========================================
+   HIGH SCORES SCREEN
+======================================== */
+
+.colorSort-highScores-menu {
+    min-height: 650px;
+}
+
+.colorSort-highScores-content {
+    max-width: 850px;
+    gap: 26px;
+}
+
+.colorSort-highScores-heading {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.colorSort-highScores-label {
+    margin: 0;
+    color: #01796f;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.colorSort-highScores-heading h1 {
+    margin: 0;
+    color: #2f3e46;
+    font-size: 42px;
+    font-weight: 900;
+}
+
+.colorSort-highScores-heading > p:last-child {
+    margin: 0;
+    color: #405344;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.colorSort-highScores-table {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.colorSort-score-row {
+    width: 100%;
+    min-height: 58px;
+    padding: 12px 16px;
+
+    display: grid;
+    grid-template-columns: 0.55fr 0.8fr 1.35fr 0.75fr 1fr;
+    align-items: center;
+    gap: 12px;
+
+    background: #f5f8f1;
+    border: 2px solid #d5dfd0;
+    border-radius: 11px;
 
     color: #405344;
-    font-weight: 600;
+    font-size: 14px;
+    font-weight: 700;
     text-align: center;
+
+    box-sizing: border-box;
+}
+
+.colorSort-score-header {
+    min-height: 46px;
+    background: #2f3e46;
+    border-color: #2f3e46;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.colorSort-score-first {
+    background: #e2f5df;
+    border-color: #4ade80;
+}
+
+.colorSort-score-rank {
+    color: #01796f;
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.colorSort-no-scores {
+    width: 100%;
+    max-width: 520px;
+    padding: 35px 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    background: #f5f8f1;
+    border: 2px dashed #b7cbb0;
+    border-radius: 16px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.colorSort-no-scores-icon {
+    color: #4ade80;
+    font-size: 42px;
+    line-height: 1;
+}
+
+.colorSort-no-scores h2 {
+    margin: 0;
+    color: #2f3e46;
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.colorSort-no-scores p {
+    max-width: 360px;
+    margin: 0;
+    color: #405344;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.colorSort-highScores-back {
+    min-width: 190px;
 }
 
 /* ========================================
@@ -295,7 +420,6 @@
 
 .colorSort-game-label {
     margin: 0;
-
     color: #01796f;
     font-size: 14px;
     font-weight: 900;
@@ -304,18 +428,15 @@
 
 .colorSort-game-header h1 {
     margin: 0;
-
     color: #2f3e46;
     font-size: 44px;
     font-weight: 900;
     letter-spacing: 1px;
-
     text-shadow: 2px 3px 0 #dcebd8;
 }
 
 .colorSort-instructions {
     margin: 0;
-
     color: #405344;
     font-size: 16px;
     font-weight: 600;
@@ -365,7 +486,6 @@
 
 .colorSort-stat strong {
     display: block;
-
     color: #2f3e46;
     font-size: 26px;
     font-weight: 900;
@@ -416,7 +536,6 @@
     font-weight: 800;
 
     cursor: pointer;
-
     transition:
         background 0.2s ease,
         transform 0.2s ease;
@@ -443,7 +562,6 @@
 
 .colorSort-board {
     position: relative;
-
     width: 100%;
     min-height: 410px;
     padding: 35px 20px;
@@ -517,23 +635,16 @@
 
 .colorSort-pole.selected {
     transform: translateY(-14px) scale(1.06);
-
-    filter: drop-shadow(
-        0 0 8px rgba(74, 222, 128, 0.8)
-    );
+    filter: drop-shadow(0 0 8px rgba(74, 222, 128, 0.8));
 }
-
-/* Selected label */
 
 .colorSort-pole.selected::before {
     content: "SELECTED";
-
     position: absolute;
     top: -25px;
     left: 50%;
 
     transform: translateX(-50%);
-
     padding: 4px 8px;
 
     background: #4ade80;
@@ -585,7 +696,6 @@
         #aabac1 65%,
         #52636b 100%
     );
-
     border-radius: 8px;
 
     box-shadow:
@@ -626,12 +736,10 @@
 
     width: 58px;
     height: 58px;
-
     flex-shrink: 0;
 
     border: none;
     border-radius: 50%;
-
     box-sizing: border-box;
 
     box-shadow:
@@ -640,8 +748,6 @@
 
     transition: transform 0.2s ease;
 }
-
-/* Remove separate glossy highlight */
 
 .colorSort-game-ball::before {
     display: none;
@@ -691,8 +797,6 @@
     background: linear-gradient(145deg, #b9c1ff, #5865c9);
 }
 
-/* Selected balls become slightly brighter */
-
 .colorSort-pole.selected .colorSort-game-ball {
     filter: brightness(1.08);
 }
@@ -721,7 +825,6 @@
 
     border: 2px solid #52636b;
     border-radius: 8px;
-
     box-shadow:
         0 4px 0 #40525a,
         0 7px 8px rgba(0, 0, 0, 0.18),
@@ -735,15 +838,12 @@
 ======================================== */
 
 .colorSort-pole.complete {
-    filter: drop-shadow(
-        0 0 8px rgba(74, 222, 128, 0.35)
-    );
+    filter: drop-shadow(0 0 8px rgba(74, 222, 128, 0.35));
 }
 
 .colorSort-pole.complete .colorSort-pole-base {
     background: #4ade80;
     border-color: #15803d;
-
     box-shadow:
         0 4px 0 #15803d,
         inset 0 2px 3px rgba(255, 255, 255, 0.35);
@@ -833,7 +933,6 @@
     border-radius: 18px;
 
     text-align: center;
-
     box-shadow: 0 7px 0 rgba(47, 62, 70, 0.2);
 
     animation: colorSort-overlay-appear 0.25s ease-out;
@@ -841,7 +940,6 @@
 
 .colorSort-overlay-label {
     margin: 0;
-
     color: #01796f;
     font-size: 13px;
     font-weight: 900;
@@ -850,7 +948,6 @@
 
 .colorSort-overlay-card h2 {
     margin: 0;
-
     color: #2f3e46;
     font-size: 32px;
     font-weight: 900;
@@ -858,7 +955,6 @@
 
 .colorSort-overlay-card > p:not(.colorSort-overlay-label) {
     margin: 0;
-
     color: #405344;
     font-size: 15px;
     font-weight: 600;
@@ -922,7 +1018,6 @@
     background: #f4f6f1;
     border: 2px solid #d5dfd0;
     border-radius: 10px;
-
     box-sizing: border-box;
 }
 
@@ -937,8 +1032,6 @@
     font-size: 22px;
     font-weight: 900;
 }
-
-/* Continue button */
 
 .colorSort-continue-button {
     width: 100%;
@@ -960,7 +1053,6 @@
 
 .colorSort-final-stats > div {
     padding: 14px 8px;
-
     background: #f1f5ed;
     border: 2px solid #d5dfd0;
     border-radius: 10px;
@@ -968,7 +1060,6 @@
 
 .colorSort-final-stats span {
     display: block;
-
     color: #52796f;
     font-size: 12px;
     font-weight: 800;
@@ -977,7 +1068,6 @@
 .colorSort-final-stats strong {
     display: block;
     margin-top: 5px;
-
     color: #2f3e46;
     font-size: 24px;
     font-weight: 900;
@@ -1000,7 +1090,7 @@
 }
 
 /* ========================================
-   RESPONSIVE DESIGN
+   RESPONSIVE DESIGN - TABLET
 ======================================== */
 
 @media (max-width: 750px) {
@@ -1035,8 +1125,6 @@
         width: 32px;
         height: 32px;
     }
-
-    /* Game */
 
     .colorSort-game {
         min-height: 600px;
@@ -1078,8 +1166,6 @@
         width: 72px;
     }
 
-    /* Selected label */
-
     .colorSort-pole.selected::before {
         top: -23px;
         font-size: 9px;
@@ -1116,6 +1202,24 @@
 
     .colorSort-overlay-card h2 {
         font-size: 27px;
+    }
+
+    .colorSort-highScores-content {
+        gap: 22px;
+    }
+
+    .colorSort-highScores-heading h1 {
+        font-size: 34px;
+    }
+
+    .colorSort-score-row {
+        padding: 10px 8px;
+        gap: 6px;
+        font-size: 12px;
+    }
+
+    .colorSort-score-header {
+        font-size: 10px;
     }
 }
 
@@ -1165,7 +1269,38 @@
         font-size: 18px;
     }
 
-    /* Game */
+    .colorSort-highScores-menu {
+        min-height: 550px;
+    }
+
+    .colorSort-highScores-heading h1 {
+        font-size: 30px;
+    }
+
+    .colorSort-highScores-heading > p:last-child {
+        font-size: 13px;
+    }
+
+    .colorSort-score-row {
+        min-height: 52px;
+        grid-template-columns: 0.4fr 0.65fr 1.1fr 0.6fr 0.85fr;
+        padding: 8px 5px;
+        gap: 4px;
+        font-size: 10px;
+    }
+
+    .colorSort-score-header {
+        font-size: 8px;
+        letter-spacing: 0;
+    }
+
+    .colorSort-score-rank {
+        font-size: 15px;
+    }
+
+    .colorSort-highScores-back {
+        width: 100%;
+    }
 
     .colorSort-game {
         padding: 20px 10px;
