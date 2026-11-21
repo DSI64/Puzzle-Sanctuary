@@ -471,9 +471,6 @@ export default function ColorSort() {
                                 TIME ATTACK
                             </p>
                             <h1>High Scores</h1>
-                            <p>
-                                Your best runs are ranked by stages completed.
-                            </p>
                         </div>
 
                         {highScores.length === 0 ? (
@@ -483,7 +480,7 @@ export default function ColorSort() {
                                 </span>
                                 <h2>No Scores Yet</h2>
                                 <p>
-                                    Complete a Time Attack run to add your
+                                    Complete a full run to add your
                                     first score to the leaderboard.
                                 </p>
                             </div>
@@ -624,18 +621,10 @@ export default function ColorSort() {
                                 aria-labelledby="colorSort-pause-title"
                             >
                                 <section className="colorSort-overlay-card">
-                                    <p className="colorSort-overlay-label">
-                                        TAKE A BREATHER
-                                    </p>
-
+                                
                                     <h2 id="colorSort-pause-title">
                                         Game Paused
                                     </h2>
-
-                                    <p>
-                                        Your time is safe. Resume whenever
-                                        you're ready!
-                                    </p>
 
                                     <div className="colorSort-overlay-actions">
                                         <button
@@ -674,10 +663,6 @@ export default function ColorSort() {
                                     <h2 id="colorSort-stage-title">
                                         Stage Complete!
                                     </h2>
-
-                                    <p>
-                                        Great job! You sorted every ball.
-                                    </p>
 
                                     <div className="colorSort-bonus-display">
                                         <span>Time Gained</span>
