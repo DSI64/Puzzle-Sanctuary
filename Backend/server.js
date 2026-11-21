@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
+import cryptogramRouter from "./routes/cryptogram.js";
 
 dotenv.config();
 
@@ -18,6 +19,9 @@ app.use(
 );
 
 app.use(express.json());
+
+// Cryptogram API
+app.use("/api/cryptogram", cryptogramRouter);
 
 /*
   Map Puzzle Sanctuary categories
@@ -38,7 +42,6 @@ const categoryQueries = {
 app.get("/api/pexels/photo", async (req, res) => {
   try {
     const category = req.query.category || "nature";
-
     const query =
       categoryQueries[category] ||
       categoryQueries.nature;
@@ -56,7 +59,6 @@ app.get("/api/pexels/photo", async (req, res) => {
 
     if (!response.ok) {
       const errorText = await response.text();
-
       console.error(
         "Pexels API error:",
         response.status,

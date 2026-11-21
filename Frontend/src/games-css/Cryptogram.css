@@ -1,0 +1,582 @@
+
+/* ========================================
+   CRYPTOGRAM PAGE
+======================================== */
+
+.cryptogram-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #f7f4e9;
+
+    box-sizing: border-box;
+}
+
+/* ========================================
+   MAIN MENU PANEL
+======================================== */
+
+.cryptogram-menu {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 650px;
+    padding: 50px 30px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 10% 90%,
+            rgba(74, 222, 128, 0.10),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(1, 121, 111, 0.08),
+            transparent 28%
+        ),
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #f8fcf6
+        );
+
+    border: 3px solid #2f3e46;
+    border-radius: 22px;
+
+    box-shadow:
+        0 12px 0 rgba(47, 62, 70, 0.08),
+        0 20px 40px rgba(47, 62, 70, 0.13),
+        inset 0 0 0 6px rgba(202, 210, 197, 0.15);
+
+    box-sizing: border-box;
+}
+
+/* Decorative top accent */
+
+.cryptogram-menu::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 15%;
+
+    width: 70%;
+    height: 7px;
+
+    border-radius: 0 0 10px 10px;
+
+    background: linear-gradient(
+        90deg,
+        #4ade80,
+        #01796f,
+        #4ade80
+    );
+
+    pointer-events: none;
+}
+
+/* ========================================
+   MAIN MENU CONTENT
+======================================== */
+
+.cryptogram-menu-content {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+
+    position: relative;
+    z-index: 1;
+}
+
+/* ========================================
+   TITLE AREA
+======================================== */
+
+.cryptogram-title-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+/* ========================================
+   CRYPTOGRAM TITLE
+======================================== */
+
+.cryptogram-title {
+    margin: 0;
+
+    color: #01796f;
+    font-size: 58px;
+    font-weight: 900;
+    letter-spacing: -2px;
+
+    text-align: center;
+
+    text-shadow:
+        2px 3px 0 rgba(74, 222, 128, 0.18);
+}
+
+/* Decorative underline */
+
+.cryptogram-title::after {
+    content: "";
+
+    display: block;
+
+    width: 85px;
+    height: 5px;
+
+    margin: 12px auto 0;
+
+    border-radius: 20px;
+    background: #4ade80;
+}
+
+/* ========================================
+   DECODE LETTER TILES
+======================================== */
+
+.cryptogram-title-word {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.cryptogram-word-character {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.cryptogram-word-letter,
+.cryptogram-word-blank {
+    width: 46px;
+    height: 52px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #01796f;
+    font-size: 32px;
+    font-weight: 900;
+
+    border-radius: 8px 8px 4px 4px;
+
+    box-shadow:
+        0 3px 0 rgba(47, 62, 70, 0.10);
+
+    box-sizing: border-box;
+}
+
+.cryptogram-word-letter {
+    background: #e7f5e8;
+    border: 1px solid #c5e4cb;
+    border-bottom: 4px solid #4ade80;
+}
+
+.cryptogram-word-blank {
+    background: #f1f5ef;
+    border: 1px solid #d5dfd0;
+    border-bottom: 4px solid #9cae9f;
+}
+
+.cryptogram-word-index {
+    color: #52796f;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* ========================================
+   MAIN MENU BUTTONS
+======================================== */
+
+.cryptogram-menu-buttons {
+    width: 100%;
+    max-width: 350px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cryptogram-menu-button {
+    width: 100%;
+    min-height: 58px;
+    padding: 12px 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #ffffff;
+    border: 2px solid #cad2c5;
+    border-radius: 13px;
+
+    color: #2f3e46;
+    font-size: 18px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 0 #d5dfd0,
+        0 7px 12px rgba(47, 62, 70, 0.08);
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+    box-sizing: border-box;
+}
+
+.cryptogram-menu-button:hover {
+    background: #dde8d5;
+    border-color: #52796f;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 7px 0 #cad2c5,
+        0 12px 18px rgba(47, 62, 70, 0.12);
+}
+
+.cryptogram-menu-button:active {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+.cryptogram-menu-button:focus-visible {
+    outline: 3px solid #52796f;
+    outline-offset: 3px;
+}
+
+/* Play Button */
+
+.cryptogram-play-button {
+    background: #4ade80;
+    border-color: #4ade80;
+    color: #183b2a;
+
+    box-shadow:
+        0 4px 0 #279a53,
+        0 7px 12px rgba(47, 62, 70, 0.10);
+}
+
+.cryptogram-play-button:hover {
+    background: #5be88d;
+    border-color: #5be88d;
+    color: #183b2a;
+
+    box-shadow:
+        0 7px 0 #279a53,
+        0 12px 18px rgba(47, 62, 70, 0.13);
+}
+
+/* ========================================
+   HOW TO PLAY SCREEN
+======================================== */
+
+.cryptogram-instructions-content {
+    width: 100%;
+    max-width: 760px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+
+    position: relative;
+    z-index: 1;
+}
+
+.cryptogram-screen-title {
+    margin: 0;
+
+    color: #01796f;
+    font-size: 42px;
+    font-weight: 900;
+    text-align: center;
+}
+
+.cryptogram-screen-title::after {
+    content: "";
+
+    display: block;
+    width: 65px;
+    height: 5px;
+
+    margin: 10px auto 0;
+
+    border-radius: 20px;
+    background: #4ade80;
+}
+
+/* ========================================
+   INSTRUCTIONS
+======================================== */
+
+.cryptogram-instructions {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.cryptogram-instruction {
+    width: 100%;
+    min-height: 65px;
+    padding: 12px 16px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    background: #f5f8f1;
+    border: 2px solid #d5dfd0;
+    border-radius: 12px;
+
+    box-sizing: border-box;
+}
+
+.cryptogram-instruction > span {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+    background: #4ade80;
+    color: #183b2a;
+
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.cryptogram-instruction p {
+    margin: 0;
+
+    color: #405344;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   CONTROLS NOTE
+======================================== */
+
+.cryptogram-controls-note {
+    width: 100%;
+    padding: 17px 20px;
+
+    background: #eef4e9;
+    border-left: 4px solid #4ade80;
+    border-radius: 10px;
+
+    box-sizing: border-box;
+}
+
+.cryptogram-controls-note p {
+    margin: 5px 0;
+
+    color: #405344;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.cryptogram-controls-note strong {
+    color: #01796f;
+}
+
+/* ========================================
+   TEMPORARY GAME SCREEN
+======================================== */
+
+.cryptogram-placeholder {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cryptogram-placeholder h2 {
+    margin: 0;
+
+    color: #01796f;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 750px) {
+
+    .cryptogram-page {
+        padding: 20px 12px;
+    }
+
+    .cryptogram-menu {
+        min-height: 600px;
+        padding: 35px 18px;
+    }
+
+    .cryptogram-word-letter,
+    .cryptogram-word-blank {
+        width: 38px;
+        height: 44px;
+        font-size: 28px;
+    }
+
+    .cryptogram-title {
+        font-size: 46px;
+    }
+
+    .cryptogram-instructions-content {
+        gap: 22px;
+    }
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+    .cryptogram-menu-content {
+        gap: 30px;
+    }
+
+    .cryptogram-menu-buttons {
+        max-width: 290px;
+    }
+
+    .cryptogram-menu-button {
+        min-height: 50px;
+        font-size: 17px;
+    }
+
+    .cryptogram-instructions {
+        gap: 11px;
+    }
+
+    .cryptogram-instruction {
+        padding: 11px 12px;
+    }
+
+    .cryptogram-instruction p {
+        font-size: 13px;
+    }
+
+    .cryptogram-screen-title {
+        font-size: 34px;
+    }
+}
+
+/* ========================================
+   VERY SMALL SCREENS
+======================================== */
+
+@media (max-width: 480px) {
+
+    .cryptogram-page {
+        padding: 12px 8px;
+    }
+
+    .cryptogram-menu {
+        min-height: 550px;
+        padding: 30px 12px;
+        border-width: 2px;
+    }
+
+    .cryptogram-title {
+        font-size: 36px;
+    }
+
+    .cryptogram-title-word {
+        gap: 8px;
+    }
+
+    .cryptogram-word-letter,
+    .cryptogram-word-blank {
+        width: 30px;
+        height: 38px;
+        font-size: 24px;
+    }
+
+    .cryptogram-word-index {
+        font-size: 10px;
+    }
+
+    .cryptogram-menu-content {
+        gap: 27px;
+    }
+
+    .cryptogram-menu-buttons {
+        max-width: 270px;
+    }
+
+    .cryptogram-screen-title {
+        font-size: 30px;
+    }
+
+    .cryptogram-instruction {
+        gap: 10px;
+    }
+
+    .cryptogram-instruction > span {
+        width: 29px;
+        height: 29px;
+        font-size: 14px;
+    }
+
+    .cryptogram-instruction p {
+        font-size: 12px;
+    }
+
+    .cryptogram-controls-note {
+        padding: 13px;
+    }
+
+    .cryptogram-controls-note p {
+        font-size: 12px;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cryptogram-menu-button {
+        transition: none;
+    }
+}

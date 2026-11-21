@@ -8,6 +8,7 @@ import sudokuIcon from "../assets/sudoku-icon.png";
 import game2048 from "../assets/2048icon.svg";
 import solitaire from "../assets/solitaire.png";
 import colorSort from "../assets/colorSort.png";
+//import Cryptogram from "../assets/Cryptogram.png";
 
 function Puzzles() {
   const puzzles = [ //Gives the name, desciption, and the type of puzzle game it is
@@ -54,10 +55,11 @@ function Puzzles() {
       path: "/puzzles/ColorSort",
     },
     {
-      name: "",
+      name: "Cryptogram",
       description: "",
       type: "",
       image: puzzlePlaceholder,
+      path: "/puzzles/Cryptogram",
     },
     {
       name: "",
