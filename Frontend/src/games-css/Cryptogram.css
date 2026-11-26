@@ -414,23 +414,665 @@
 }
 
 /* ========================================
-   TEMPORARY GAME SCREEN
+   GAME SCREEN
 ======================================== */
 
-.cryptogram-placeholder {
+.cryptogram-play-screen {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+
+    position: relative;
+    z-index: 1;
+}
+
+/* Game Header */
+
+.cryptogram-game-header {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding-bottom: 18px;
+    border-bottom: 2px solid #dce7d8;
+}
+
+.cryptogram-game-eyebrow {
+    margin: 0 0 5px;
+
+    color: #52796f;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.cryptogram-game-header h1 {
+    margin: 0;
+
+    color: #01796f;
+    font-size: 34px;
+    font-weight: 900;
+}
+
+/* Timer */
+
+.cryptogram-timer {
+    min-width: 105px;
+    padding: 10px 16px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+
+    border: 2px solid #cad2c5;
+    border-radius: 12px;
+
+    background: #f5f8f1;
+}
+
+.cryptogram-timer span {
+    color: #52796f;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.cryptogram-timer strong {
+    color: #2f3e46;
+    font-size: 24px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   GAME INSTRUCTIONS
+======================================== */
+
+.cryptogram-game-instructions {
+    color: #52796f;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* ========================================
+   ENCRYPTED MESSAGE PANEL
+======================================== */
+
+.cryptogram-message-panel {
+    width: 100%;
+    min-height: 230px;
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #f5f9f2
+        );
+
+    border: 2px solid #cadbc7;
+    border-radius: 18px;
+
+    box-shadow:
+        0 5px 0 rgba(47, 62, 70, 0.06),
+        0 10px 22px rgba(47, 62, 70, 0.06);
+
+    box-sizing: border-box;
+}
+
+.cryptogram-message-label {
+    color: #52796f;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.cryptogram-message {
+    width: 100%;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+
+    column-gap: 15px;
+    row-gap: 14px;
+}
+
+.cryptogram-message-word {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+/* Individual encrypted letters */
+
+.cryptogram-letter-cell {
+    width: 29px;
+    min-width: 25px;
+    height: 64px;
+    padding: 3px 1px 5px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+
+    border: none;
+    border-bottom: 2px solid #a9bdb0;
+    border-radius: 6px 6px 0 0;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease;
+
+    box-sizing: border-box;
+}
+
+.cryptogram-letter-cell:hover {
+    background: #eaf5e8;
+    border-bottom-color: #01796f;
+}
+
+.cryptogram-letter-cell:focus-visible {
+    outline: 3px solid #01796f;
+    outline-offset: 3px;
+    background: #e2f8e7;
+}
+
+.cryptogram-letter-cell.is-selected {
+    background: #e2f8e7;
+    border-bottom: 4px solid #01796f;
+}
+
+.cryptogram-cipher-letter {
+    color: #52796f;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.cryptogram-player-guess {
+    color: #01796f;
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.cryptogram-letter-cell.has-guess .cryptogram-player-guess {
+    color: #01796f;
+}
+
+.cryptogram-punctuation {
+    min-width: 12px;
+    padding-bottom: 5px;
+
+    color: #2f3e46;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Author */
+
+.cryptogram-message-author {
+    width: 100%;
+    margin: 0;
+
+    color: #718078;
+    font-size: 13px;
+    font-style: italic;
+    text-align: right;
+}
+
+/* ========================================
+   GAME CONTROLS
+======================================== */
+
+.cryptogram-game-controls {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.cryptogram-game-controls p {
+    margin: 0;
+
+    color: #52796f;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.cryptogram-game-controls strong {
+    color: #01796f;
+    font-size: 17px;
+    font-weight: 900;
+}
+
+/* Give Up */
+
+.cryptogram-give-up-button {
+    min-width: 115px;
+    padding: 10px 17px;
+
+    border: 2px solid #e3b3a8;
+    border-radius: 10px;
+
+    background: #fff5f2;
+    color: #a74635;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.cryptogram-give-up-button:hover {
+    background: #ffe5de;
+}
+
+/* Desktop hint */
+
+.cryptogram-desktop-hint {
+    margin: -12px 0 0;
+
+    color: #8a9b8e;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* ========================================
+   MOBILE KEYBOARD
+======================================== */
+
+.cryptogram-mobile-keyboard {
+    width: 100%;
+    padding: 18px 14px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    border: 2px solid #d5dfd0;
+    border-radius: 15px;
+
+    background: #eef4e9;
+
+    box-sizing: border-box;
+}
+
+.cryptogram-keyboard-title {
+    margin-bottom: 3px;
+
+    color: #52796f;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+.cryptogram-keyboard-row {
     width: 100%;
 
     display: flex;
     justify-content: center;
-    align-items: center;
+    gap: 5px;
 }
 
-.cryptogram-placeholder h2 {
+.cryptogram-keyboard-key {
+    flex: 1;
+    max-width: 48px;
+    min-width: 0;
+    height: 44px;
+    padding: 0;
+
+    border: 1px solid #cad2c5;
+    border-radius: 7px;
+
+    background: #ffffff;
+    color: #2f3e46;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow: 0 2px 0 #cad2c5;
+
+    transition:
+        background 0.12s ease,
+        transform 0.12s ease;
+}
+
+.cryptogram-keyboard-key:hover,
+.cryptogram-keyboard-key:active {
+    background: #4ade80;
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+.cryptogram-keyboard-actions {
+    margin-top: 5px;
+
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.cryptogram-keyboard-action {
+    min-width: 110px;
+    padding: 9px 15px;
+
+    border: 1px solid #cad2c5;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #354f52;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    cursor: pointer;
+}
+
+.cryptogram-keyboard-action:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.cryptogram-keyboard-prompt {
+    margin: 0;
+    color: #52796f;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ========================================
+   LOADING SCREEN
+======================================== */
+
+.cryptogram-loading {
+    min-height: 330px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.cryptogram-loading h2 {
+    margin: 0;
+
+    color: #52796f;
+    font-size: 19px;
+}
+
+.cryptogram-loading-spinner {
+    width: 48px;
+    height: 48px;
+
+    border: 5px solid #dce7d8;
+    border-top-color: #01796f;
+    border-radius: 50%;
+
+    animation: cryptogram-spin 0.85s linear infinite;
+}
+
+@keyframes cryptogram-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ========================================
+   ERROR SCREEN
+======================================== */
+
+.cryptogram-error {
+    min-height: 330px;
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+    text-align: center;
+}
+
+.cryptogram-error h2 {
+    margin: 0;
+    color: #a74635;
+    font-size: 25px;
+}
+
+.cryptogram-error p {
+    max-width: 450px;
+    margin: 0;
+
+    color: #52796f;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   MODAL OVERLAY
+======================================== */
+
+.cryptogram-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+
+    padding: 22px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(35, 53, 43, 0.48);
+    backdrop-filter: blur(3px);
+
+    box-sizing: border-box;
+}
+
+.cryptogram-modal-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 32px 28px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 17px;
+
+    background: #ffffff;
+    border: 2px solid #cadbc7;
+    border-radius: 18px;
+
+    text-align: center;
+
+    box-shadow:
+        0 12px 0 rgba(47, 62, 70, 0.12),
+        0 20px 35px rgba(0, 0, 0, 0.15);
+
+    box-sizing: border-box;
+}
+
+.cryptogram-modal-card h2 {
     margin: 0;
 
     color: #01796f;
-    font-size: 25px;
+    font-size: 27px;
     font-weight: 900;
+}
+
+.cryptogram-modal-card > p {
+    margin: 0;
+
+    color: #52796f;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.cryptogram-modal-buttons {
+    width: 100%;
+    margin-top: 5px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+/* Modal Buttons */
+
+.cryptogram-game-button {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 18px;
+
+    border: 2px solid #cad2c5;
+    border-radius: 10px;
+
+    background: #ffffff;
+    color: #354f52;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        background 0.18s ease,
+        transform 0.18s ease;
+}
+
+.cryptogram-game-button:hover {
+    background: #dde8d5;
+    transform: translateY(-2px);
+}
+
+.cryptogram-play-again-button {
+    background: #4ade80;
+    border-color: #4ade80;
+    color: #183b2a;
+}
+
+.cryptogram-play-again-button:hover {
+    background: #35cf70;
+}
+
+.cryptogram-menu-return-button,
+.cryptogram-cancel-button {
+    background: #f5f8f1;
+}
+
+.cryptogram-reveal-button {
+    background: #fff0ec;
+    border-color: #e3b3a8;
+    color: #a74635;
+}
+
+.cryptogram-reveal-button:hover {
+    background: #ffe5de;
+}
+
+.cryptogram-text-button {
+    border: none;
+    background: transparent;
+
+    color: #52796f;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* ========================================
+   RESULTS SCREEN
+======================================== */
+
+.cryptogram-result-icon {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    background: #e7f5e8;
+    border: 3px solid #4ade80;
+
+    color: #01796f;
+    font-size: 34px;
+    font-weight: 900;
+}
+
+.cryptogram-correct-answer {
+    width: 100%;
+    padding: 17px;
+
+    border: 1px solid #cadbc7;
+    border-left: 4px solid #4ade80;
+    border-radius: 10px;
+
+    background: #f3f8ef;
+
+    box-sizing: border-box;
+}
+
+.cryptogram-correct-answer > span {
+    color: #52796f;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.cryptogram-correct-answer p {
+    margin: 10px 0;
+
+    color: #2f3e46;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.cryptogram-correct-answer small {
+    color: #718078;
+    font-size: 12px;
+    font-style: italic;
 }
 
 /* ========================================
@@ -461,6 +1103,18 @@
 
     .cryptogram-instructions-content {
         gap: 22px;
+    }
+
+    .cryptogram-play-screen {
+        gap: 20px;
+    }
+
+    .cryptogram-message-panel {
+        padding: 25px 18px;
+    }
+
+    .cryptogram-letter-cell {
+        width: 27px;
     }
 }
 
@@ -497,6 +1151,59 @@
 
     .cryptogram-screen-title {
         font-size: 34px;
+    }
+
+    /* Gameplay */
+
+    .cryptogram-game-header h1 {
+        font-size: 29px;
+    }
+
+    .cryptogram-game-header {
+        align-items: center;
+    }
+
+    .cryptogram-game-instructions {
+        font-size: 13px;
+    }
+
+    .cryptogram-message-panel {
+        min-height: 190px;
+        padding: 22px 12px;
+        gap: 20px;
+    }
+
+    .cryptogram-message {
+        column-gap: 10px;
+        row-gap: 12px;
+    }
+
+    .cryptogram-letter-cell {
+        width: 24px;
+        min-width: 23px;
+        height: 58px;
+    }
+
+    .cryptogram-cipher-letter {
+        font-size: 19px;
+    }
+
+    .cryptogram-player-guess {
+        font-size: 17px;
+    }
+
+    .cryptogram-game-controls {
+        align-items: flex-start;
+    }
+
+    .cryptogram-game-controls p {
+        font-size: 12px;
+    }
+
+    .cryptogram-give-up-button {
+        min-width: 95px;
+        padding: 9px 12px;
+        font-size: 12px;
     }
 }
 
@@ -568,6 +1275,102 @@
     .cryptogram-controls-note p {
         font-size: 12px;
     }
+
+    /* Game screen */
+
+    .cryptogram-play-screen {
+        gap: 17px;
+    }
+
+    .cryptogram-game-header {
+        gap: 8px;
+        padding-bottom: 13px;
+    }
+
+    .cryptogram-game-header h1 {
+        font-size: 24px;
+    }
+
+    .cryptogram-game-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .cryptogram-timer {
+        min-width: 82px;
+        padding: 8px 10px;
+    }
+
+    .cryptogram-timer strong {
+        font-size: 21px;
+    }
+
+    .cryptogram-message-panel {
+        padding: 20px 8px;
+    }
+
+    .cryptogram-message-label {
+        font-size: 9px;
+    }
+
+    .cryptogram-message {
+        column-gap: 7px;
+        row-gap: 11px;
+    }
+
+    .cryptogram-message-word {
+        gap: 1px;
+    }
+
+    .cryptogram-letter-cell {
+        width: 21px;
+        min-width: 20px;
+        height: 53px;
+        gap: 4px;
+    }
+
+    .cryptogram-cipher-letter {
+        font-size: 17px;
+    }
+
+    .cryptogram-player-guess {
+        font-size: 16px;
+    }
+
+    .cryptogram-punctuation {
+        font-size: 20px;
+    }
+
+    .cryptogram-keyboard-key {
+        height: 39px;
+        font-size: 13px;
+    }
+
+    .cryptogram-keyboard-row {
+        gap: 3px;
+    }
+
+    .cryptogram-keyboard-actions {
+        gap: 7px;
+    }
+
+    .cryptogram-keyboard-action {
+        min-width: 0;
+        flex: 1;
+        padding: 9px 8px;
+    }
+
+    .cryptogram-modal-card {
+        padding: 26px 19px;
+    }
+
+    .cryptogram-modal-card h2 {
+        font-size: 23px;
+    }
+
+    .cryptogram-correct-answer p {
+        font-size: 16px;
+    }
 }
 
 /* ========================================
@@ -576,7 +1379,13 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-    .cryptogram-menu-button {
+    .cryptogram-menu-button,
+    .cryptogram-game-button,
+    .cryptogram-keyboard-key {
         transition: none;
+    }
+
+    .cryptogram-loading-spinner {
+        animation-duration: 2s;
     }
 }
