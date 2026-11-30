@@ -56,7 +56,7 @@ function Puzzles() {
     },
     {
       name: "Cryptogram",
-      description: "Decode the secret message by figuring out which letter stands for which in a scrambled quote.",
+      description: "Decode the message by figuring out what each letter stands for.",
       type: "Logic Puzzle",
       image: Cryptogram,
       path: "/puzzles/Cryptogram",
