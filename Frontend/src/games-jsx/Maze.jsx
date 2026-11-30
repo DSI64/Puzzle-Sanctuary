@@ -537,10 +537,88 @@ function Maze() {
         {/* MAIN MENU */}
         {screen === "menu" && (
           <>
-            <header className="maze-header">
-              <p className="page-label">PUZZLE SANCTUARY</p>
-              <h1>Maze</h1>
-              <p>Find your way through the maze.</p>
+            <header className="maze-header maze-home-header">
+              <div className="maze-home-heading">
+                <div
+                  className="maze-home-icon"
+                  role="img"
+                  aria-label="A miniature teal labyrinth with winding paths"
+                >
+                  <svg
+                    viewBox="0 0 120 120"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    {/* Maze floor */}
+                    <rect
+                      x="5"
+                      y="5"
+                      width="110"
+                      height="110"
+                      rx="8"
+                      fill="#f7f4e9"
+                    />
+
+                    {/* Outer walls with an entrance and exit */}
+                    <g
+                      fill="none"
+                      stroke="#354f52"
+                      strokeWidth="4"
+                      strokeLinecap="square"
+                      strokeLinejoin="round"
+                    >
+                      <path d="
+        M11 11 H109
+        V81
+        M109 95 V109
+        H11
+        V39
+        M11 25 V11
+      " />
+
+                      {/* Vertical maze walls */}
+                      <path d="
+        M25 95 V109
+        M39 39 V95
+        M53 25 V39
+        M53 81 V109
+        M67 11 V53
+        M67 81 V95
+        M81 25 V39
+        M81 67 V95
+        M95 39 V67
+      " />
+
+                      {/* Horizontal maze walls */}
+                      <path d="
+        M11 25 H53
+        M95 25 H109
+
+        M11 39 H25
+        M39 39 H53
+        M81 39 H95
+
+        M25 53 H39
+        M53 53 H95
+
+        M11 67 H25
+        M39 67 H81
+
+        M25 81 H39
+        M81 81 H95
+
+        M67 95 H81
+        M95 95 H109
+      " />
+                    </g>
+                  </svg>
+                </div>
+
+                <div className="maze-home-title">
+                  <p className="page-label">PUZZLE SANCTUARY</p>
+                  <h1>Maze</h1>
+                </div>
+              </div>
             </header>
 
             <section className="maze-menu">

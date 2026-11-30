@@ -15,15 +15,6 @@
 }
 
 /* =========================================================
-   MAZE HOME MENU ICON
-   ========================================================= */
-
-.maze-header h1 {
-  position: relative;
-}
-
-
-/* =========================================================
    GAME CONTAINER
    ========================================================= */
 
@@ -36,9 +27,11 @@
   border-radius: 24px;
 
   background:
-    linear-gradient(145deg,
+    linear-gradient(
+      145deg,
       rgba(255, 255, 255, 0.98),
-      rgba(247, 244, 233, 0.98));
+      rgba(247, 244, 233, 0.98)
+    );
 
   box-shadow:
     0 18px 45px rgba(47, 62, 70, 0.16),
@@ -57,6 +50,7 @@
   position: absolute;
 
   font-size: 42px;
+
   opacity: 0.16;
 
   pointer-events: none;
@@ -92,6 +86,7 @@
   margin: 0 0 10px;
 
   color: #03ac13;
+
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 4px;
@@ -129,6 +124,7 @@
 
 .maze-header p {
   margin: 10px 0 0;
+
   color: #405344;
 
   line-height: 1.6;
@@ -137,7 +133,6 @@
 }
 
 @keyframes maze-sparkle {
-
   0%,
   100% {
     transform: scale(1) rotate(0deg);
@@ -162,6 +157,7 @@
   align-items: center;
 
   gap: 20px;
+
   position: relative;
   z-index: 1;
 }
@@ -175,9 +171,11 @@
   border-radius: 14px;
 
   background:
-    linear-gradient(145deg,
+    linear-gradient(
+      145deg,
       #ffffff,
-      #eef4e9);
+      #eef4e9
+    );
 
   display: flex;
   align-items: center;
@@ -273,7 +271,6 @@
     minmax(0, 1fr) prevents the contents of
     individual cells from changing the grid size.
   */
-
   grid-template-columns: repeat(21, minmax(0, 1fr));
   grid-template-rows: repeat(21, minmax(0, 1fr));
 
@@ -281,6 +278,7 @@
   border-radius: 18px;
 
   overflow: hidden;
+
   background: #354f52;
 
   box-shadow:
@@ -309,95 +307,6 @@
 }
 
 /* =========================================================
-   REAL MODE
-   ========================================================= */
-
-.maze-board-real {
-  /*
-    Real mode always displays a small 9x9
-    viewport, making the maze feel much
-    more zoomed-in around the slime.
-  */
-
-  width: min(600px, 90vw);
-
-  aspect-ratio: 1 / 1;
-
-  box-shadow:
-    0 0 0 4px #01796f,
-    0 0 20px rgba(1, 121, 111, 0.25),
-    0 10px 25px rgba(47, 62, 70, 0.22),
-    inset 0 0 25px rgba(0, 0, 0, 0.18);
-}
-
-/* =========================================================
-   DARKNESS MODE
-   ========================================================= */
-
-.maze-cell-hidden {
-  background: #172326 !important;
-  box-shadow: none !important;
-}
-
-.maze-cell-hidden::before,
-.maze-cell-hidden::after {
-  display: none !important;
-}
-
-/* =========================================================
-   TIME ATTACK STATUS LAYOUT
-   ========================================================= */
-
-.maze-info-time-attack {
-  justify-content: center;
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: 12px;
-}
-
-.maze-info-time-attack .maze-stat {
-  flex: 1 1 155px;
-  min-width: 145px;
-}
-
-.maze-info-time-attack .maze-game-actions {
-  flex: 1 1 100%;
-  justify-content: center;
-}
-
-/* Highlight the countdown when only 10 seconds remain. */
-.maze-stat-low-time {
-  border-color: #dc7373;
-  background: linear-gradient(145deg, #ffffff, #fff0ed);
-}
-
-.maze-stat-low-time strong {
-  color: #b42318;
-}
-
-/* Add spacing around the intro's Start button. */
-.maze-time-attack-intro .maze-play-again-button {
-  margin-top: 18px;
-}
-
-/* Separate the final results from the maze board. */
-.maze-time-attack-results {
-  margin-top: 24px;
-}
-
-/* Keep the Time Attack stats readable on mobile. */
-@media (max-width: 650px) {
-  .maze-info-time-attack .maze-stat {
-    flex: 1 1 100%;
-  }
-
-  .maze-info-time-attack .maze-game-actions {
-    width: 100%;
-  }
-}
-
-
-/* =========================================================
    CELLS
    ========================================================= */
 
@@ -421,12 +330,16 @@
 
 .maze-path {
   background:
-    radial-gradient(circle at 30% 30%,
+    radial-gradient(
+      circle at 30% 30%,
       rgba(255, 255, 255, 0.32),
-      transparent 35%),
-    linear-gradient(145deg,
+      transparent 35%
+    ),
+    linear-gradient(
+      145deg,
       #f7f4e9,
-      #e9e4d3);
+      #e9e4d3
+    );
 }
 
 .maze-path::after {
@@ -437,9 +350,11 @@
   inset: 0;
 
   background:
-    radial-gradient(circle at 70% 75%,
+    radial-gradient(
+      circle at 70% 75%,
       rgba(64, 83, 68, 0.08) 0 1px,
-      transparent 2px);
+      transparent 2px
+    );
 
   background-size: 7px 7px;
 
@@ -450,12 +365,16 @@
 
 .maze-wall {
   background:
-    linear-gradient(135deg,
+    linear-gradient(
+      135deg,
       rgba(255, 255, 255, 0.08),
-      transparent 45%),
-    linear-gradient(315deg,
+      transparent 45%
+    ),
+    linear-gradient(
+      315deg,
       rgba(0, 0, 0, 0.18),
-      transparent 55%),
+      transparent 55%
+    ),
     #354f52;
 
   box-shadow:
@@ -485,21 +404,24 @@
   /*
     Hide the existing "●" from Maze.jsx.
   */
-
   font-size: 0;
 
   border: 2px solid #ffffff;
 
   border-radius:
-    48% 52% 58% 42% 46% 54%;
+    48% 52%
+    58% 42%
+    46% 54%;
 
   background:
-    radial-gradient(circle at 34% 24%,
+    radial-gradient(
+      circle at 34% 24%,
       #e5ffec 0%,
       #b8ffc9 13%,
       #72ef98 34%,
       #4ade80 58%,
-      #22c55e 100%);
+      #22c55e 100%
+    );
 
   box-shadow:
     0 0 0 2px rgba(74, 222, 128, 0.24),
@@ -526,16 +448,21 @@
 
   width: 48%;
   height: 26%;
+
   top: 35%;
   left: 26%;
 
   background:
-    radial-gradient(circle at 18% 50%,
+    radial-gradient(
+      circle at 18% 50%,
       #26352a 0 15%,
-      transparent 17%),
-    radial-gradient(circle at 82% 50%,
+      transparent 17%
+    ),
+    radial-gradient(
+      circle at 82% 50%,
       #26352a 0 15%,
-      transparent 17%);
+      transparent 17%
+    );
 
   pointer-events: none;
 
@@ -619,7 +546,6 @@
 }
 
 @keyframes maze-slime-bounce {
-
   0%,
   100% {
     transform: translateY(1px) scale(0.98);
@@ -682,7 +608,6 @@
 }
 
 @keyframes maze-goal-pulse {
-
   0%,
   100% {
     transform: scale(0.9);
@@ -693,50 +618,6 @@
     transform: scale(1.15);
     filter: brightness(1.2);
   }
-}
-
-/* =========================================================
-   DIFFICULTY-BASED START + GOAL SIZING
-   ========================================================= */
-
-.maze-board-size-15 .maze-start {
-  font-size: 8px;
-}
-
-.maze-board-size-21 .maze-start {
-  font-size: 7px;
-}
-
-.maze-board-size-27 .maze-start {
-  font-size: 5px;
-}
-
-.maze-board-size-33 .maze-start {
-  font-size: 4px;
-}
-
-.maze-board-size-15 .maze-goal {
-  font-size: 35px;
-}
-
-.maze-board-size-21 .maze-goal {
-  font-size: 25px;
-}
-
-.maze-board-size-27 .maze-goal {
-  font-size: 19px;
-}
-
-.maze-board-size-33 .maze-goal {
-  font-size: 17px;
-}
-
-.maze-board-real .maze-start {
-  font-size: 10px;
-}
-
-.maze-board-real .maze-goal {
-  font-size: 58px;
 }
 
 /* =========================================================
@@ -785,7 +666,7 @@
   gap: 9px;
 }
 
-.maze-controls>button,
+.maze-controls > button,
 .maze-horizontal-controls button {
   width: 56px;
   height: 56px;
@@ -794,9 +675,11 @@
   border-radius: 14px;
 
   background:
-    linear-gradient(145deg,
+    linear-gradient(
+      145deg,
       #ffffff,
-      #dde8d5);
+      #dde8d5
+    );
 
   color: #26352a;
 
@@ -844,9 +727,11 @@
   border-radius: 18px;
 
   background:
-    radial-gradient(circle at 50% 0%,
+    radial-gradient(
+      circle at 50% 0%,
       rgba(74, 222, 128, 0.18),
-      transparent 55%),
+      transparent 55%
+    ),
     #dde8d5;
 
   text-align: center;
@@ -856,6 +741,7 @@
 
   position: relative;
   z-index: 1;
+
   animation: maze-complete-appear 0.35s ease-out;
 }
 
@@ -923,7 +809,6 @@
     transform: scale(1);
   }
 }
-
 
 /* =========================================================
    TOUCH DEVICES
@@ -1021,7 +906,6 @@
    ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
   .maze-header h1::after,
   .maze-player,
   .maze-goal,
@@ -1043,7 +927,7 @@
 
 
 /* =========================================================
-    MAIN MENU
+   PHASE 2 - MAIN MENU
    ========================================================= */
 
 .maze-menu {
@@ -1058,11 +942,6 @@
   z-index: 1;
 }
 
-.maze-menu:has(> .maze-menu-button:nth-child(3):last-child) {
-  width: min(760px, 100%);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
 .maze-menu-button {
   width: 100%;
   min-height: 125px;
@@ -1072,9 +951,11 @@
   border-radius: 18px;
 
   background:
-    linear-gradient(145deg,
+    linear-gradient(
+      145deg,
       #ffffff,
-      #f5f7f1);
+      #f5f7f1
+    );
 
   color: #26352a;
 
@@ -1104,10 +985,13 @@
   transform: translateY(-4px);
 
   border-color: #4ade80;
+
   background:
-    linear-gradient(145deg,
+    linear-gradient(
+      145deg,
       #ffffff,
-      #eef9f0);
+      #eef9f0
+    );
 
   box-shadow:
     0 9px 0 rgba(47, 62, 70, 0.08),
@@ -1158,6 +1042,7 @@
   color: #7c8982;
 }
 
+
 /* =========================================================
    MENU / SCREEN NAVIGATION
    ========================================================= */
@@ -1183,6 +1068,7 @@
     transform 0.18s ease,
     border-color 0.18s ease,
     background 0.18s ease;
+
   position: relative;
   z-index: 1;
 }
@@ -1211,6 +1097,7 @@
 
   border: 2px solid #cad2c5;
   border-radius: 10px;
+
   background: #ffffff;
   color: #2f3e46;
 
@@ -1243,72 +1130,6 @@
 
 
 /* =========================================================
-   PAUSE BUTTON AND PAUSE MENU
-   ========================================================= */
-
-.maze-pause-button {
-  flex: 0 0 auto;
-  padding: 11px 18px;
-  border: 2px solid #cad2c5;
-  border-radius: 10px;
-  background: #ffffff;
-  color: #2f3e46;
-  font-size: 0.95rem;
-  font-weight: 800;
-  cursor: pointer;
-  transition:
-    transform 0.18s ease,
-    border-color 0.18s ease,
-    background 0.18s ease;
-}
-
-.maze-pause-button:hover {
-  transform: translateY(-2px);
-  border-color: #4ade80;
-  background: #f0fff3;
-}
-
-.maze-pause-button:active {
-  transform: translateY(1px);
-}
-
-.maze-pause-overlay {
-  background: rgba(23, 35, 38, 0.78);
-}
-
-.maze-board-overlay .maze-pause-card {
-  max-width: 380px;
-  text-align: center;
-}
-
-.maze-pause-card .maze-complete-label {
-  color: #01796f;
-}
-
-.maze-pause-card .maze-complete-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 18px;
-}
-
-.maze-pause-card .maze-complete-actions button {
-  width: 100%;
-}
-
-@media (max-width: 650px) {
-  .maze-pause-button {
-    width: 100%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .maze-pause-button {
-    transition: none;
-  }
-}
-
-/* =========================================================
    COMING SOON SCREENS
    ========================================================= */
 
@@ -1321,9 +1142,11 @@
   border-radius: 20px;
 
   background:
-    linear-gradient(145deg,
+    linear-gradient(
+      145deg,
       #ffffff,
-      #f5f7f1);
+      #f5f7f1
+    );
 
   box-shadow:
     0 8px 18px rgba(47, 62, 70, 0.08);
@@ -1371,6 +1194,7 @@
   line-height: 1.55;
 }
 
+
 /* =========================================================
    HOW TO PLAY
    ========================================================= */
@@ -1393,10 +1217,13 @@
 
   border: 2px solid #cad2c5;
   border-radius: 16px;
+
   background:
-    linear-gradient(145deg,
+    linear-gradient(
+      145deg,
       #ffffff,
-      #f5f7f1);
+      #f5f7f1
+    );
 
   box-shadow:
     0 6px 14px rgba(47, 62, 70, 0.06);
@@ -1420,14 +1247,11 @@
 
 
 /* =========================================================
-   MOBILE MENU STYLES
+   PHASE 2 MOBILE MENU STYLES
    ========================================================= */
 
 @media (max-width: 650px) {
-
-  .maze-menu,
-  .maze-menu:has(> .maze-menu-button:nth-child(3):last-child) {
-    width: min(560px, 100%);
+  .maze-menu {
     grid-template-columns: 1fr;
     gap: 14px;
   }
@@ -1455,8 +1279,241 @@
   }
 }
 
+
+/* =========================================================
+   PHASE 2 REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .maze-menu-button,
+  .maze-back-button,
+  .maze-menu-small-button {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   MAZE HOME MENU ICON
+   ========================================================= */
+
+.maze-header h1 {
+  position: relative;
+}
+
+/* =========================================================
+   REAL MODE
+   ========================================================= */
+
+.maze-board-real {
+  /*
+    Real mode always displays a small 9x9
+    viewport, making the maze feel much
+    more zoomed-in around the slime.
+  */
+  width: min(600px, 90vw);
+  aspect-ratio: 1 / 1;
+  box-shadow:
+    0 0 0 4px #01796f,
+    0 0 20px rgba(1, 121, 111, 0.25),
+    0 10px 25px rgba(47, 62, 70, 0.22),
+    inset 0 0 25px rgba(0, 0, 0, 0.18);
+}
+
+/* =========================================================
+   DARKNESS MODE
+   ========================================================= */
+
+.maze-cell-hidden {
+  background: #172326 !important;
+  box-shadow: none !important;
+}
+
+.maze-cell-hidden::before,
+.maze-cell-hidden::after {
+  display: none !important;
+}
+
+/* =========================================================
+   DIFFICULTY-BASED START + GOAL SIZING
+   ========================================================= */
+
+.maze-board-size-15 .maze-start {
+  font-size: 8px;
+}
+
+.maze-board-size-21 .maze-start {
+  font-size: 7px;
+}
+
+.maze-board-size-27 .maze-start {
+  font-size: 5px;
+}
+
+.maze-board-size-33 .maze-start {
+  font-size: 4px;
+}
+
+.maze-board-size-15 .maze-goal {
+  font-size: 35px;
+}
+
+.maze-board-size-21 .maze-goal {
+  font-size: 25px;
+}
+
+.maze-board-size-27 .maze-goal {
+  font-size: 19px;
+}
+
+.maze-board-size-33 .maze-goal {
+  font-size: 17px;
+}
+
+.maze-board-real .maze-start {
+  font-size: 10px;
+}
+
+.maze-board-real .maze-goal {
+  font-size: 58px;
+}
+/* =========================================================
+   TIME ATTACK + MAZE COMPLETION STATUS LAYOUT
+   Add this block at the VERY END of games-css/Maze.css.
+   The original maze board, slime/player, walls, and movement
+   styles stay unchanged.
+   ========================================================= */
+
+.maze-info-time-attack {
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.maze-info-time-attack .maze-stat {
+  flex: 1 1 155px;
+  min-width: 145px;
+}
+
+.maze-info-time-attack .maze-game-actions {
+  flex: 1 1 100%;
+  justify-content: center;
+}
+
+/* Keep the on-screen maze counter and timer neatly aligned. */
+.maze-info .maze-stat {
+  flex-wrap: wrap;
+}
+
+.maze-complete h3 {
+  margin: 4px 0 22px;
+  color: #2f3e46;
+  font-size: 19px;
+}
+
+.maze-stat-low-time {
+  border-color: #dc7373;
+  background: linear-gradient(145deg, #ffffff, #fff0ed);
+}
+
+.maze-stat-low-time strong {
+  color: #b42318;
+}
+
+.maze-time-attack-intro .maze-play-again-button {
+  margin-top: 18px;
+}
+
+.maze-time-attack-results {
+  margin-top: 24px;
+}
+
+@media (max-width: 650px) {
+  .maze-info-time-attack .maze-stat {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .maze-info-time-attack .maze-game-actions {
+    flex: 0 1 auto;
+    width: 100%;
+  }
+}
+/* =========================================================
+   MAZE PAUSE BUTTON AND PAUSE OVERLAY
+   Append to the BOTTOM of your existing Maze.css.
+   This does not target or change the slime's appearance.
+   ========================================================= */
+
+.maze-pause-button {
+  flex: 0 0 auto;
+  padding: 11px 18px;
+  border: 2px solid #cad2c5;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #2f3e46;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease;
+}
+
+.maze-pause-button:hover {
+  transform: translateY(-2px);
+  border-color: #4ade80;
+  background: #f0fff3;
+}
+
+.maze-pause-button:active {
+  transform: translateY(1px);
+}
+
+/* The existing board overlay is reused so the pause menu appears
+   directly over the maze and doesn't change the board layout. */
+.maze-pause-overlay {
+  background: rgba(23, 35, 38, 0.78);
+}
+
+.maze-board-overlay .maze-pause-card {
+  max-width: 380px;
+  text-align: center;
+}
+
+.maze-pause-card .maze-complete-label {
+  color: #01796f;
+}
+
+.maze-pause-card .maze-complete-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.maze-pause-card .maze-complete-actions button {
+  width: 100%;
+}
+
+@media (max-width: 650px) {
+  .maze-pause-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maze-pause-button {
+    transition: none;
+  }
+}
 /* =========================================================
    MAZE COMPLETION OVERLAY
+
+   Add this to the END of your EXISTING Maze.css.
+   Do not replace your original stylesheet. These rules do not
+   target or modify .maze-player, its shape, eyes, or animation.
    ========================================================= */
 
 /* The wrapper matches the maze board's square footprint. */
@@ -1468,7 +1525,7 @@
 }
 
 /* Keep the existing maze board's exact dimensions within the wrapper. */
-.maze-board-wrap>.maze-board {
+.maze-board-wrap > .maze-board {
   width: 100%;
   height: 100%;
 }
@@ -1515,11 +1572,14 @@
 }
 
 .maze-board-overlay .maze-complete-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   gap: 10px;
-  flex-wrap: wrap;
 }
 
 .maze-board-overlay .maze-complete-actions button {
+  width: 100%;
   max-width: 100%;
 }
 
@@ -1527,7 +1587,6 @@
   from {
     opacity: 0;
   }
-
   to {
     opacity: 1;
   }
@@ -1538,7 +1597,7 @@
     width: min(560px, 90vw);
   }
 
-  .maze-board-wrap>.maze-board {
+  .maze-board-wrap > .maze-board {
     max-width: none;
   }
 }
@@ -1575,14 +1634,579 @@
 
 
 /* =========================================================
-   REDUCED MOTION
+   MAZE MENU REFRESH
    ========================================================= */
 
-@media (prefers-reduced-motion: reduce) {
+/* Give menu screens the same clean sanctuary panel as newer games. */
+.maze-game:has(.maze-menu),
+.maze-game:has(.maze-coming-soon),
+.maze-game:has(.maze-how-to-play) {
+  border-color: #2f3e46;
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      circle at 10% 90%,
+      rgba(74, 222, 128, 0.09),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(1, 121, 111, 0.07),
+      transparent 28%
+    ),
+    linear-gradient(145deg, #ffffff, #f8fcf6);
+  box-shadow:
+    0 12px 0 rgba(47, 62, 70, 0.07),
+    0 20px 40px rgba(47, 62, 70, 0.12),
+    inset 0 0 0 5px rgba(202, 210, 197, 0.13);
+}
 
+.maze-game:has(.maze-menu)::before,
+.maze-game:has(.maze-menu)::after,
+.maze-game:has(.maze-coming-soon)::before,
+.maze-game:has(.maze-coming-soon)::after,
+.maze-game:has(.maze-how-to-play)::before,
+.maze-game:has(.maze-how-to-play)::after {
+  display: none;
+}
+
+/* Main menu logo and heading. */
+
+.maze-home-header {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.maze-home-heading {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.maze-home-icon {
+  width: 155px;
+  height: 155px;
+  flex: 0 0 155px;
+
+  padding: 5px;
+  overflow: hidden;
+
+  border: 3px solid #354f52;
+  border-radius: 18px;
+
+  background: #f7f4e9;
+
+  box-shadow:
+    0 7px 0 rgba(47, 62, 70, 0.12);
+
+  box-sizing: border-box;
+}
+
+.maze-home-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.maze-home-title {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.maze-home-title .page-label {
+  margin: 0 0 8px;
+  color: #52796f;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.maze-home-title h1 {
+  margin: 0;
+  color: #01796f;
+  font-size: clamp(38px, 5vw, 54px);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  line-height: 1.05;
+  text-shadow: 2px 3px 0 rgba(74, 222, 128, 0.18);
+}
+
+.maze-home-title h1::after {
+  content: "";
+  display: block;
+  width: 78px;
+  height: 5px;
+  margin: 12px 0 0;
+  border-radius: 20px;
+  background: #4ade80;
+  animation: none;
+}
+
+.maze-home-header > p:last-child {
+  margin: 16px 0 0;
+  color: #405344;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Submenu headings use the same teal title and green underline. */
+
+.maze-game:has(.maze-menu) .maze-header:not(.maze-home-header),
+.maze-game:has(.maze-coming-soon) .maze-header,
+.maze-game:has(.maze-how-to-play) .maze-header {
+  margin-bottom: 26px;
+  text-align: center;
+}
+
+.maze-game:has(.maze-menu) .maze-header:not(.maze-home-header) .page-label,
+.maze-game:has(.maze-coming-soon) .maze-header .page-label,
+.maze-game:has(.maze-how-to-play) .maze-header .page-label {
+  margin: 0 0 8px;
+  color: #52796f;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.maze-game:has(.maze-menu) .maze-header:not(.maze-home-header) h1,
+.maze-game:has(.maze-coming-soon) .maze-header h1,
+.maze-game:has(.maze-how-to-play) .maze-header h1 {
+  margin: 0;
+  color: #01796f;
+  font-size: clamp(34px, 4vw, 44px);
+  font-weight: 900;
+  letter-spacing: -1px;
+  text-shadow: 2px 3px 0 rgba(74, 222, 128, 0.15);
+}
+
+.maze-game:has(.maze-menu) .maze-header:not(.maze-home-header) h1::after,
+.maze-game:has(.maze-coming-soon) .maze-header h1::after,
+.maze-game:has(.maze-how-to-play) .maze-header h1::after {
+  content: "";
+  display: block;
+  width: 66px;
+  height: 5px;
+  margin: 11px auto 0;
+  border-radius: 20px;
+  background: #4ade80;
+  animation: none;
+}
+
+.maze-game:has(.maze-menu) .maze-header:not(.maze-home-header) > p:last-child,
+.maze-game:has(.maze-coming-soon) .maze-header > p:last-child,
+.maze-game:has(.maze-how-to-play) .maze-header > p:last-child {
+  margin: 12px 0 0;
+  color: #405344;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Main menu buttons: keep two columns on desktop. */
+
+.maze-menu {
+  width: min(560px, 100%);
+  margin: 26px auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+/* The Classic screen has three choices, so keep those on one row. */
+
+.maze-menu:has(> .maze-menu-button:nth-child(3):last-child) {
+  width: min(760px, 100%);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.maze-menu-button {
+  width: 100%;
+  min-height: 125px;
+  padding: 20px 18px;
+  border: 2px solid #d5dfd0;
+  border-radius: 13px;
+  background: #ffffff;
+  color: #2f3e46;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  box-shadow:
+    0 4px 0 #d5dfd0,
+    0 7px 12px rgba(47, 62, 70, 0.07);
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+  box-sizing: border-box;
+}
+
+.maze-menu-button:hover {
+  transform: translateY(-3px);
+  border-color: #9ac9a5;
+  background: #f1f8f2;
+  box-shadow:
+    0 7px 0 #cad2c5,
+    0 12px 18px rgba(47, 62, 70, 0.10);
+}
+
+.maze-menu-button:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 #cad2c5;
+}
+
+.maze-menu-title {
+  margin-bottom: 6px;
+  color: #01796f;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.maze-menu-description {
+  color: #405344;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.maze-menu-button-disabled,
+.maze-menu-button-disabled:hover {
+  cursor: not-allowed;
+  transform: none;
+  border-color: #d6ddd5;
+  background: #eef0eb;
+  box-shadow: 0 4px 0 rgba(47, 62, 70, 0.05);
+  opacity: 0.68;
+}
+
+.maze-menu-button-disabled .maze-menu-title {
+  color: #62736a;
+}
+
+.maze-menu-button-disabled .maze-menu-description {
+  color: #7c8982;
+}
+
+/* Back buttons and menu navigation. */
+
+.maze-back-button {
+  display: block;
+  width: min(350px, 100%);
+  min-height: 54px;
+  margin: 24px auto 0;
+  padding: 12px 20px;
+  border: 2px solid #d5dfd0;
+  border-radius: 13px;
+  background: #ffffff;
+  color: #2f3e46;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #d5dfd0;
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.maze-back-button:hover {
+  transform: translateY(-2px);
+  border-color: #9ac9a5;
+  background: #f1f8f2;
+  box-shadow: 0 6px 0 #cad2c5;
+}
+
+.maze-back-button:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 #cad2c5;
+}
+
+.maze-menu-small-button {
+  padding: 10px 16px;
+  border: 2px solid #d5dfd0;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #2f3e46;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease;
+}
+
+.maze-menu-small-button:hover {
+  transform: translateY(-2px);
+  border-color: #9ac9a5;
+  background: #f1f8f2;
+}
+
+/* High Scores and Time Attack placeholder panels. */
+
+.maze-coming-soon {
+  width: min(560px, 100%);
+  margin: 26px auto 0;
+  padding: 32px 28px;
+  border: 2px solid #d5dfd0;
+  border-radius: 16px;
+  background: #f5f8f1;
+  box-shadow: 0 4px 0 rgba(202, 210, 197, 0.7);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.maze-coming-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 15px;
+  border: 2px solid #c7dfca;
+  border-radius: 18px;
+  background: #e7f5e8;
+  color: #01796f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 900;
+  box-shadow: 0 4px 0 #d5dfd0;
+}
+
+.maze-coming-soon h2 {
+  margin: 0 0 10px;
+  color: #01796f;
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.maze-coming-soon p {
+  margin: 7px auto;
+  max-width: 480px;
+  color: #405344;
+  line-height: 1.55;
+}
+
+.maze-time-attack-intro .maze-play-again-button {
+  margin-top: 18px;
+  min-height: 54px;
+  padding: 12px 24px;
+  border: 2px solid #4ade80;
+  border-radius: 12px;
+  background: #4ade80;
+  color: #183b2a;
+  font-size: 16px;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #279a53;
+}
+
+.maze-time-attack-intro .maze-play-again-button:hover {
+  transform: translateY(-2px);
+  background: #5be88d;
+  box-shadow: 0 6px 0 #279a53;
+}
+
+/* How to Play information cards. */
+
+.maze-how-to-play {
+  width: min(680px, 100%);
+  margin: 26px auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.maze-how-to-card {
+  padding: 21px;
+  border: 2px solid #d5dfd0;
+  border-radius: 13px;
+  background: #f5f8f1;
+  box-shadow: 0 4px 0 rgba(202, 210, 197, 0.7);
+}
+
+.maze-how-to-card h2 {
+  margin: 0 0 8px;
+  color: #01796f;
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+.maze-how-to-card p {
+  margin: 0;
+  color: #405344;
+  line-height: 1.55;
+}
+
+.maze-how-to-card strong {
+  color: #01796f;
+}
+
+/* Keep menu buttons and headings accessible on keyboard focus. */
+
+.maze-menu-button:focus-visible,
+.maze-back-button:focus-visible,
+.maze-menu-small-button:focus-visible {
+  outline: 3px solid #01796f;
+  outline-offset: 3px;
+}
+
+/* Mobile menu styles. The four-button main menu stacks on phones. */
+
+@media (max-width: 768px) {
+  .maze-home-header {
+    margin-bottom: 24px;
+  }
+
+  .maze-home-heading {
+    gap: 14px;
+  }
+
+  .maze-home-icon {
+    width: 116px;
+    height: 116px;
+    flex-basis: 116px;
+    border-radius: 17px;
+  }
+
+  .maze-home-title .page-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .maze-home-title h1 {
+    font-size: clamp(36px, 8vw, 46px);
+  }
+
+  .maze-home-header > p:last-child {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 650px) {
+  .maze-game:has(.maze-menu),
+  .maze-game:has(.maze-coming-soon),
+  .maze-game:has(.maze-how-to-play) {
+    padding: 28px 18px;
+    border-width: 2px;
+    border-radius: 16px;
+  }
+
+  .maze-menu,
+  .maze-menu:has(> .maze-menu-button:nth-child(3):last-child) {
+    width: min(560px, 100%);
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .maze-menu-button {
+    min-height: 88px;
+    padding: 14px 16px;
+  }
+
+  .maze-menu-title {
+    font-size: 1.1rem;
+  }
+
+  .maze-menu-description {
+    font-size: 0.84rem;
+  }
+
+  .maze-how-to-play {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .maze-coming-soon {
+    padding: 26px 18px;
+  }
+
+  .maze-back-button {
+    width: 100%;
+    max-width: 350px;
+  }
+}
+
+@media (max-width: 420px) {
+  .maze-home-heading {
+    gap: 10px;
+  }
+
+  .maze-home-icon {
+    width: 94px;
+    height: 94px;
+    flex-basis: 94px;
+    border-radius: 14px;
+  }
+
+  .maze-home-title .page-label {
+    margin-bottom: 6px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .maze-home-title h1 {
+    font-size: 36px;
+  }
+
+  .maze-home-title h1::after {
+    width: 58px;
+    height: 4px;
+    margin-top: 9px;
+  }
+
+  .maze-menu-title {
+    font-size: 1.05rem;
+  }
+
+  .maze-menu-description {
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .maze-home-heading {
+    gap: 9px;
+  }
+
+  .maze-home-icon {
+    width: 85px;
+    height: 85px;
+    flex-basis: 85px;
+  }
+
+  .maze-home-title h1 {
+    font-size: 27px;
+  }
+
+  .maze-home-title .page-label {
+    font-size: 8px;
+    letter-spacing: 0.8px;
+  }
+}
+
+/* Respect the user's reduced-motion preference on refreshed menu screens. */
+
+@media (prefers-reduced-motion: reduce) {
+  .maze-home-title h1::after,
   .maze-menu-button,
   .maze-back-button,
-  .maze-menu-small-button {
+  .maze-menu-small-button,
+  .maze-time-attack-intro .maze-play-again-button {
+    animation: none;
     transition: none;
   }
 }
