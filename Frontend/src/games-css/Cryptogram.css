@@ -1019,6 +1019,133 @@
 }
 
 /* ========================================
+   CRYPTOGRAM HINT AND TIMER PAUSE BUTTONS
+======================================== */
+
+.cryptogram-timer-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cryptogram-timer-toggle-button {
+    min-width: 76px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 2px solid #cad2c5;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #354f52;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.cryptogram-timer-toggle-button:hover:not(:disabled) {
+    background: #e7f5e8;
+    border-color: #8ab99a;
+}
+
+.cryptogram-timer-toggle-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.cryptogram-game-action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+}
+
+.cryptogram-hint-button {
+    min-width: 95px;
+    padding: 10px 17px;
+    border: 2px solid #b9d9c0;
+    border-radius: 10px;
+    background: #e7f5e8;
+    color: #286b42;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.cryptogram-hint-button:hover:not(:disabled) {
+    background: #d5efdc;
+    border-color: #8fc49c;
+}
+
+.cryptogram-hint-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Letters supplied by Easy Mode or Hint */
+
+.cryptogram-letter-cell.is-given,
+.cryptogram-letter-cell.is-given:hover,
+.cryptogram-letter-cell.is-given:disabled {
+    background: #e7f5e8;
+    border-bottom: 4px solid #4ade80;
+    cursor: default;
+    opacity: 1;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .cryptogram-timer-actions {
+        gap: 6px;
+    }
+
+    .cryptogram-timer-toggle-button {
+        min-width: 66px;
+        min-height: 40px;
+        padding: 7px 9px;
+        font-size: 12px;
+    }
+
+    .cryptogram-game-controls {
+        flex-wrap: wrap;
+    }
+
+    .cryptogram-game-controls p {
+        flex: 1 1 100%;
+    }
+
+    .cryptogram-game-action-buttons {
+        gap: 7px;
+        margin-left: auto;
+    }
+
+    .cryptogram-hint-button {
+        min-width: 80px;
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cryptogram-timer-actions {
+        gap: 5px;
+    }
+
+    .cryptogram-timer {
+        min-width: 76px;
+    }
+
+    .cryptogram-timer-toggle-button {
+        min-width: 60px;
+        padding: 7px;
+        font-size: 11px;
+    }
+}
+
+/* ========================================
    RESULTS SCREEN
 ======================================== */
 

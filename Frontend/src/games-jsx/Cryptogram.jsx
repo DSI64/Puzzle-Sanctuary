@@ -133,6 +133,7 @@ export default function Cryptogram() {
     // Gameplay state
     const [selectedCipherLetter, setSelectedCipherLetter] = useState(null);
     const [secondsElapsed, setSecondsElapsed] = useState(0);
+    const [isTimerPaused, setIsTimerPaused] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
@@ -188,6 +189,7 @@ export default function Cryptogram() {
         setGivenLetters([]);
         setSelectedCipherLetter(null);
         setSecondsElapsed(0);
+        setIsTimerPaused(false);
 
         setResult(null);
         setShowGiveUpConfirm(false);
@@ -381,6 +383,93 @@ export default function Cryptogram() {
     }, [selectedCipherLetter, givenLetters]);
 
     // ========================================
+    // USE A HINT
+    // ========================================
+
+    const handleHint = useCallback(() => {
+        // Hints are unavailable while the timer is paused.
+        // Keep this guard here as well as disabling the button in the UI.
+        if (!puzzle || loading || result || isTimerPaused) {
+            return;
+        }
+
+        // Reveal one unsolved encrypted letter everywhere it appears.
+        const availableLetters = getUniqueCipherLetters(cipherText).filter(
+            (letter) =>
+                !givenLetters.includes(letter) &&
+                guesses[letter] !== solutionMap[letter]
+        );
+
+        if (availableLetters.length === 0) {
+            return;
+        }
+
+        // Prefer the selected letter; otherwise choose a random unsolved one.
+        const hintedLetter = availableLetters.includes(selectedCipherLetter)
+            ? selectedCipherLetter
+            : availableLetters[
+                  Math.floor(Math.random() * availableLetters.length)
+              ];
+
+        const correctLetter = solutionMap[hintedLetter];
+        const nextGuesses = { ...guesses };
+
+        // Remove any guess that conflicts with the revealed plaintext letter.
+        Object.entries(nextGuesses).forEach(
+            ([existingCipher, existingGuess]) => {
+                if (
+                    existingCipher !== hintedLetter &&
+                    existingGuess === correctLetter &&
+                    !givenLetters.includes(existingCipher)
+                ) {
+                    delete nextGuesses[existingCipher];
+                }
+            }
+        );
+
+        nextGuesses[hintedLetter] = correctLetter;
+
+        const nextGivenLetters = [...givenLetters, hintedLetter];
+
+        setGuesses(nextGuesses);
+        setGivenLetters(nextGivenLetters);
+
+        // Check whether the hint completed the puzzle.
+        const solved = Object.entries(solutionMap).every(
+            ([encryptedLetter, answer]) =>
+                nextGuesses[encryptedLetter] === answer
+        );
+
+        if (solved && Object.keys(solutionMap).length > 0) {
+            setSelectedCipherLetter(null);
+            setResult("completed");
+            return;
+        }
+
+        // If the selected letter was revealed, move to another letter.
+        if (
+            selectedCipherLetter === hintedLetter ||
+            !selectedCipherLetter
+        ) {
+            const remainingLetters = getUniqueCipherLetters(cipherText).filter(
+                (letter) => !nextGivenLetters.includes(letter)
+            );
+
+            setSelectedCipherLetter(remainingLetters[0] || null);
+        }
+    }, [
+        puzzle,
+        loading,
+        result,
+        isTimerPaused,
+        cipherText,
+        givenLetters,
+        guesses,
+        solutionMap,
+        selectedCipherLetter,
+    ]);
+
+    // ========================================
     // PHYSICAL KEYBOARD AND ARROW NAVIGATION
     // ========================================
 
@@ -482,6 +571,7 @@ export default function Cryptogram() {
             loading ||
             result ||
             showGiveUpConfirm ||
+            isTimerPaused ||
             !puzzle
         ) {
             return;
@@ -492,7 +582,14 @@ export default function Cryptogram() {
         }, 1000);
 
         return () => clearInterval(timer);
-    }, [screen, loading, result, showGiveUpConfirm, puzzle]);
+    }, [
+        screen,
+        loading,
+        result,
+        showGiveUpConfirm,
+        isTimerPaused,
+        puzzle,
+    ]);
 
     // ========================================
     // RETURN TO MAIN MENU
@@ -509,6 +606,7 @@ export default function Cryptogram() {
         setGuesses({});
         setSelectedCipherLetter(null);
         setSecondsElapsed(0);
+        setIsTimerPaused(false);
 
         setLoading(false);
         setError("");
@@ -576,6 +674,18 @@ export default function Cryptogram() {
             </span>
         ));
     };
+
+    // A hint is available while at least one unique letter is unsolved.
+    const canUseHint =
+        Boolean(puzzle) &&
+        !loading &&
+        !result &&
+        !isTimerPaused &&
+        getUniqueCipherLetters(cipherText).some(
+            (letter) =>
+                !givenLetters.includes(letter) &&
+                guesses[letter] !== solutionMap[letter]
+        );
 
     // ========================================
     // MAIN COMPONENT
@@ -711,6 +821,14 @@ export default function Cryptogram() {
                                 <strong>Mobile:</strong> Select a coded
                                 letter and use the on-screen keyboard.
                             </p>
+                            <p>
+                                <strong>Hint:</strong> Reveals one unsolved
+                                letter throughout the message.
+                            </p>
+                            <p>
+                                <strong>Pause:</strong> Stops the timer while
+                                leaving the puzzle playable.
+                            </p>
                         </div>
 
                         <div className="cryptogram-menu-buttons">
@@ -742,9 +860,28 @@ export default function Cryptogram() {
                                 <h1>Cryptogram</h1>
                             </div>
 
-                            <div className="cryptogram-timer">
-                                <span>TIME</span>
-                                <strong>{formatTime(secondsElapsed)}</strong>
+                            <div className="cryptogram-timer-actions">
+                                <div className="cryptogram-timer">
+                                    <span>TIME</span>
+                                    <strong>{formatTime(secondsElapsed)}</strong>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    className="cryptogram-timer-toggle-button"
+                                    onClick={() => {
+                                        setIsTimerPaused((previous) => !previous);
+                                    }}
+                                    disabled={
+                                        loading ||
+                                        !puzzle ||
+                                        Boolean(result) ||
+                                        showGiveUpConfirm
+                                    }
+                                    aria-pressed={isTimerPaused}
+                                >
+                                    {isTimerPaused ? "Resume" : "Pause"}
+                                </button>
                             </div>
                         </header>
 
@@ -823,15 +960,26 @@ export default function Cryptogram() {
                                         )}
                                     </p>
 
-                                    <button
-                                        type="button"
-                                        className="cryptogram-give-up-button"
-                                        onClick={() => {
-                                            setShowGiveUpConfirm(true);
-                                        }}
-                                    >
-                                        Give Up
-                                    </button>
+                                    <div className="cryptogram-game-action-buttons">
+                                        <button
+                                            type="button"
+                                            className="cryptogram-hint-button"
+                                            onClick={handleHint}
+                                            disabled={!canUseHint}
+                                        >
+                                            Hint
+                                        </button>
+
+                                        <button
+                                            type="button"
+                                            className="cryptogram-give-up-button"
+                                            onClick={() => {
+                                                setShowGiveUpConfirm(true);
+                                            }}
+                                        >
+                                            Give Up
+                                        </button>
+                                    </div>
                                 </div>
 
                                 {/* Mobile Keyboard */}
