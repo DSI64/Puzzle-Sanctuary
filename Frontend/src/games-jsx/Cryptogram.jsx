@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useState } from "react";
 import "../games-css/Cryptogram.css";
 
@@ -20,8 +19,7 @@ function createSubstitutionCipher() {
     const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
     let shuffled;
 
-    // Generate a one-to-one substitution with no letter
-    // replacing itself.
+    // Generate a one-to-one substitution with no letter replacing itself.
     do {
         shuffled = [...alphabet];
 
@@ -74,7 +72,6 @@ function formatTime(totalSeconds) {
     const minutes = Math.floor(totalSeconds / 60)
         .toString()
         .padStart(2, "0");
-
     const seconds = (totalSeconds % 60)
         .toString()
         .padStart(2, "0");
@@ -109,7 +106,6 @@ function CryptogramWord() {
                     >
                         {letter}
                     </span>
-
                     <span className="cryptogram-word-index">
                         {index + 1}
                     </span>
@@ -125,6 +121,8 @@ function CryptogramWord() {
 
 export default function Cryptogram() {
     const [screen, setScreen] = useState("menu");
+    const [gameMode, setGameMode] = useState("normal");
+    const [givenLetters, setGivenLetters] = useState([]);
 
     // Puzzle information
     const [puzzle, setPuzzle] = useState(null);
@@ -133,17 +131,14 @@ export default function Cryptogram() {
     const [guesses, setGuesses] = useState({});
 
     // Gameplay state
-    const [selectedCipherLetter, setSelectedCipherLetter] =
-        useState(null);
-
+    const [selectedCipherLetter, setSelectedCipherLetter] = useState(null);
     const [secondsElapsed, setSecondsElapsed] = useState(0);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
     // End-game state
     const [result, setResult] = useState(null);
-    const [showGiveUpConfirm, setShowGiveUpConfirm] =
-        useState(false);
+    const [showGiveUpConfirm, setShowGiveUpConfirm] = useState(false);
 
     // Device detection
     const [isMobile, setIsMobile] = useState(false);
@@ -154,7 +149,6 @@ export default function Cryptogram() {
 
     useEffect(() => {
         const mediaQuery = window.matchMedia("(max-width: 760px)");
-
         const updateDevice = () => {
             setIsMobile(mediaQuery.matches);
         };
@@ -165,15 +159,11 @@ export default function Cryptogram() {
             mediaQuery.addEventListener("change", updateDevice);
 
             return () => {
-                mediaQuery.removeEventListener(
-                    "change",
-                    updateDevice
-                );
+                mediaQuery.removeEventListener("change", updateDevice);
             };
         }
 
         mediaQuery.addListener(updateDevice);
-
         return () => {
             mediaQuery.removeListener(updateDevice);
         };
@@ -183,9 +173,11 @@ export default function Cryptogram() {
     // LOAD A NEW PUZZLE
     // ========================================
 
-    const startNewGame = async () => {
-        setScreen("game");
+    const startNewGame = async (mode = gameMode) => {
+        const selectedMode = mode === "easy" ? "easy" : "normal";
 
+        setGameMode(selectedMode);
+        setScreen("game");
         setLoading(true);
         setError("");
 
@@ -193,7 +185,7 @@ export default function Cryptogram() {
         setCipherText("");
         setSolutionMap({});
         setGuesses({});
-
+        setGivenLetters([]);
         setSelectedCipherLetter(null);
         setSecondsElapsed(0);
 
@@ -220,8 +212,7 @@ export default function Cryptogram() {
             }
 
             // Create a fresh cipher for this puzzle.
-            const { encryptMap, decryptMap } =
-                createSubstitutionCipher();
+            const { encryptMap, decryptMap } = createSubstitutionCipher();
 
             const encryptedMessage = encryptMessage(
                 originalQuote,
@@ -239,6 +230,37 @@ export default function Cryptogram() {
                 messageSolution[letter] = decryptMap[letter];
             });
 
+            // Easy Mode randomly reveals about 25% of the unique letters.
+            // At least one letter is always left for the player to solve.
+            let revealedLetters = [];
+
+            if (selectedMode === "easy" && usedLetters.length > 1) {
+                const shuffledLetters = [...usedLetters];
+
+                for (let i = shuffledLetters.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+
+                    [shuffledLetters[i], shuffledLetters[j]] = [
+                        shuffledLetters[j],
+                        shuffledLetters[i],
+                    ];
+                }
+
+                const revealCount = Math.min(
+                    Math.max(1, Math.round(usedLetters.length * 0.25)),
+                    usedLetters.length - 1
+                );
+
+                revealedLetters = shuffledLetters.slice(0, revealCount);
+            }
+
+            // Prefill every occurrence of the revealed encrypted letters.
+            const initialGuesses = {};
+
+            revealedLetters.forEach((letter) => {
+                initialGuesses[letter] = messageSolution[letter];
+            });
+
             setPuzzle({
                 id: data.puzzle.id,
                 author: data.puzzle.author || "Unknown",
@@ -247,9 +269,17 @@ export default function Cryptogram() {
 
             setCipherText(encryptedMessage);
             setSolutionMap(messageSolution);
+            setGuesses(initialGuesses);
+            setGivenLetters(revealedLetters);
+
+            // Select the first letter that still needs to be solved.
+            const firstAvailableLetter = usedLetters.find(
+                (letter) => !revealedLetters.includes(letter)
+            );
+
+            setSelectedCipherLetter(firstAvailableLetter || null);
         } catch (error) {
             console.error("Cryptogram loading error:", error);
-
             setError(
                 "We couldn't load a puzzle. Make sure your backend is running and try again."
             );
@@ -266,6 +296,7 @@ export default function Cryptogram() {
         (cipherLetter, guessedLetter) => {
             if (
                 !cipherLetter ||
+                givenLetters.includes(cipherLetter) ||
                 !/^[A-Z]$/i.test(guessedLetter)
             ) {
                 return;
@@ -273,15 +304,26 @@ export default function Cryptogram() {
 
             const normalizedGuess = guessedLetter.toUpperCase();
 
+            // A revealed Easy Mode letter is a fixed part of the cipher.
+            // Do not allow another letter to use its plaintext answer.
+            const matchesGivenLetter = givenLetters.some(
+                (givenCipherLetter) =>
+                    solutionMap[givenCipherLetter] === normalizedGuess
+            );
+
+            if (matchesGivenLetter) {
+                return;
+            }
+
             const nextGuesses = { ...guesses };
 
-            // A plaintext letter can only belong to one
-            // encrypted letter at a time.
+            // A plaintext letter can only belong to one encrypted letter.
             Object.entries(nextGuesses).forEach(
                 ([existingCipher, existingGuess]) => {
                     if (
                         existingGuess === normalizedGuess &&
-                        existingCipher !== cipherLetter
+                        existingCipher !== cipherLetter &&
+                        !givenLetters.includes(existingCipher)
                     ) {
                         delete nextGuesses[existingCipher];
                     }
@@ -289,7 +331,6 @@ export default function Cryptogram() {
             );
 
             nextGuesses[cipherLetter] = normalizedGuess;
-
             setGuesses(nextGuesses);
 
             // Check whether the entire puzzle is solved.
@@ -305,19 +346,19 @@ export default function Cryptogram() {
                 return;
             }
 
-            // Automatically select the next different encrypted letter.
-            const orderedLetters = getUniqueCipherLetters(cipherText);
+            // Automatically select the next unsolved encrypted letter.
+            const orderedLetters = getUniqueCipherLetters(cipherText).filter(
+                (letter) => !givenLetters.includes(letter)
+            );
 
             const currentIndex = orderedLetters.indexOf(cipherLetter);
 
-            if (currentIndex !== -1 && orderedLetters.length > 1) {
-                const nextIndex =
-                    (currentIndex + 1) % orderedLetters.length;
-
+            if (currentIndex !== -1 && orderedLetters.length > 0) {
+                const nextIndex = (currentIndex + 1) % orderedLetters.length;
                 setSelectedCipherLetter(orderedLetters[nextIndex]);
             }
         },
-        [guesses, solutionMap, cipherText]
+        [guesses, solutionMap, cipherText, givenLetters]
     );
 
     // ========================================
@@ -325,16 +366,19 @@ export default function Cryptogram() {
     // ========================================
 
     const clearSelectedGuess = useCallback(() => {
-        if (!selectedCipherLetter) return;
+        if (
+            !selectedCipherLetter ||
+            givenLetters.includes(selectedCipherLetter)
+        ) {
+            return;
+        }
 
         setGuesses((previous) => {
             const next = { ...previous };
-
             delete next[selectedCipherLetter];
-
             return next;
         });
-    }, [selectedCipherLetter]);
+    }, [selectedCipherLetter, givenLetters]);
 
     // ========================================
     // PHYSICAL KEYBOARD AND ARROW NAVIGATION
@@ -351,7 +395,9 @@ export default function Cryptogram() {
             return;
         }
 
-        const orderedLetters = getUniqueCipherLetters(cipherText);
+        const orderedLetters = getUniqueCipherLetters(cipherText).filter(
+            (letter) => !givenLetters.includes(letter)
+        );
 
         if (orderedLetters.length === 0) return;
 
@@ -371,29 +417,20 @@ export default function Cryptogram() {
                     selectedCipherLetter
                 );
 
-                const direction =
-                    event.key === "ArrowRight" ? 1 : -1;
+                const direction = event.key === "ArrowRight" ? 1 : -1;
 
                 let nextIndex;
 
                 if (currentIndex === -1) {
                     nextIndex =
-                        direction === 1
-                            ? 0
-                            : orderedLetters.length - 1;
+                        direction === 1 ? 0 : orderedLetters.length - 1;
                 } else {
                     nextIndex =
-                        (
-                            currentIndex +
-                            direction +
-                            orderedLetters.length
-                        ) % orderedLetters.length;
+                        (currentIndex + direction + orderedLetters.length) %
+                        orderedLetters.length;
                 }
 
-                setSelectedCipherLetter(
-                    orderedLetters[nextIndex]
-                );
-
+                setSelectedCipherLetter(orderedLetters[nextIndex]);
                 return;
             }
 
@@ -404,11 +441,7 @@ export default function Cryptogram() {
 
             if (/^[a-z]$/i.test(event.key)) {
                 event.preventDefault();
-
-                handleGuess(
-                    selectedCipherLetter,
-                    event.key.toUpperCase()
-                );
+                handleGuess(selectedCipherLetter, event.key.toUpperCase());
             } else if (
                 event.key === "Backspace" ||
                 event.key === "Delete"
@@ -423,10 +456,7 @@ export default function Cryptogram() {
         window.addEventListener("keydown", handleKeyDown);
 
         return () => {
-            window.removeEventListener(
-                "keydown",
-                handleKeyDown
-            );
+            window.removeEventListener("keydown", handleKeyDown);
         };
     }, [
         screen,
@@ -435,6 +465,7 @@ export default function Cryptogram() {
         showGiveUpConfirm,
         puzzle,
         cipherText,
+        givenLetters,
         isMobile,
         selectedCipherLetter,
         handleGuess,
@@ -461,13 +492,7 @@ export default function Cryptogram() {
         }, 1000);
 
         return () => clearInterval(timer);
-    }, [
-        screen,
-        loading,
-        result,
-        showGiveUpConfirm,
-        puzzle,
-    ]);
+    }, [screen, loading, result, showGiveUpConfirm, puzzle]);
 
     // ========================================
     // RETURN TO MAIN MENU
@@ -475,12 +500,13 @@ export default function Cryptogram() {
 
     const returnToMenu = () => {
         setScreen("menu");
+        setGameMode("normal");
+        setGivenLetters([]);
 
         setPuzzle(null);
         setCipherText("");
         setSolutionMap({});
         setGuesses({});
-
         setSelectedCipherLetter(null);
         setSecondsElapsed(0);
 
@@ -514,10 +540,9 @@ export default function Cryptogram() {
                         );
                     }
 
-                    const isSelected =
-                        selectedCipherLetter === character;
-
+                    const isSelected = selectedCipherLetter === character;
                     const hasGuess = Boolean(guesses[character]);
+                    const isGiven = givenLetters.includes(character);
 
                     return (
                         <button
@@ -525,19 +550,23 @@ export default function Cryptogram() {
                             key={`${wordIndex}-${characterIndex}`}
                             className={`cryptogram-letter-cell ${
                                 isSelected ? "is-selected" : ""
-                            } ${hasGuess ? "has-guess" : ""}`}
+                            } ${hasGuess ? "has-guess" : ""} ${
+                                isGiven ? "is-given" : ""
+                            }`}
                             onClick={() => {
-                                setSelectedCipherLetter(character);
+                                if (!isGiven) {
+                                    setSelectedCipherLetter(character);
+                                }
                             }}
+                            disabled={isGiven}
                             aria-pressed={isSelected}
                             aria-label={`Encrypted letter ${character}, ${
                                 guesses[character] || "no guess"
-                            } guessed`}
+                            } guessed${isGiven ? ", revealed clue" : ""}`}
                         >
                             <span className="cryptogram-cipher-letter">
                                 {character}
                             </span>
-
                             <span className="cryptogram-player-guess">
                                 {guesses[character] || "\u00A0"}
                             </span>
@@ -554,32 +583,23 @@ export default function Cryptogram() {
 
     return (
         <main className="cryptogram-page">
-
             {/* ========================================
                 MAIN MENU
             ======================================== */}
 
             {screen === "menu" && (
                 <section className="cryptogram-menu">
-
                     <div className="cryptogram-menu-content">
-
                         <div className="cryptogram-title-area">
-
                             <CryptogramWord />
-
-                            <h1 className="cryptogram-title">
-                                Cryptogram
-                            </h1>
-
+                            <h1 className="cryptogram-title">Cryptogram</h1>
                         </div>
 
                         <div className="cryptogram-menu-buttons">
-
                             <button
                                 type="button"
                                 className="cryptogram-menu-button cryptogram-play-button"
-                                onClick={startNewGame}
+                                onClick={() => setScreen("mode")}
                             >
                                 Play Game
                             </button>
@@ -591,11 +611,48 @@ export default function Cryptogram() {
                             >
                                 How to Play
                             </button>
-
                         </div>
-
                     </div>
+                </section>
+            )}
 
+            {/* ========================================
+                MODE SELECTION
+            ======================================== */}
+
+            {screen === "mode" && (
+                <section className="cryptogram-menu">
+                    <div className="cryptogram-menu-content">
+                        <h1 className="cryptogram-screen-title">
+                            Choose Your Difficulty
+                        </h1>
+
+                        <div className="cryptogram-menu-buttons">
+                            <button
+                                type="button"
+                                className="cryptogram-menu-button"
+                                onClick={() => startNewGame("easy")}
+                            >
+                                Easy Mode
+                            </button>
+
+                            <button
+                                type="button"
+                                className="cryptogram-menu-button"
+                                onClick={() => startNewGame("normal")}
+                            >
+                                Normal Mode
+                            </button>
+
+                            <button
+                                type="button"
+                                className="cryptogram-menu-button"
+                                onClick={() => setScreen("menu")}
+                            >
+                                Back to Menu
+                            </button>
+                        </div>
+                    </div>
                 </section>
             )}
 
@@ -605,15 +662,12 @@ export default function Cryptogram() {
 
             {screen === "instructions" && (
                 <section className="cryptogram-menu">
-
                     <div className="cryptogram-instructions-content">
-
                         <h1 className="cryptogram-screen-title">
                             How to Play
                         </h1>
 
                         <div className="cryptogram-instructions">
-
                             <div className="cryptogram-instruction">
                                 <span>1</span>
                                 <p>
@@ -633,38 +687,33 @@ export default function Cryptogram() {
                             <div className="cryptogram-instruction">
                                 <span>3</span>
                                 <p>
-                                    Repeated coded letters always
-                                    represent the same original letter.
+                                    Repeated coded letters always represent
+                                    the same original letter.
                                 </p>
                             </div>
 
                             <div className="cryptogram-instruction">
                                 <span>4</span>
                                 <p>
-                                    Solve the entire message to complete
-                                    the cryptogram. You can also give up
-                                    to reveal the answer.
+                                    Solve the entire message to complete the
+                                    cryptogram. You can also give up to reveal
+                                    the answer.
                                 </p>
                             </div>
-
                         </div>
 
                         <div className="cryptogram-controls-note">
-
                             <p>
                                 <strong>Computer:</strong> Select a coded
                                 letter and type your guess.
                             </p>
-
                             <p>
                                 <strong>Mobile:</strong> Select a coded
                                 letter and use the on-screen keyboard.
                             </p>
-
                         </div>
 
                         <div className="cryptogram-menu-buttons">
-
                             <button
                                 type="button"
                                 className="cryptogram-menu-button cryptogram-play-button"
@@ -672,11 +721,8 @@ export default function Cryptogram() {
                             >
                                 Back to Menu
                             </button>
-
                         </div>
-
                     </div>
-
                 </section>
             )}
 
@@ -686,53 +732,40 @@ export default function Cryptogram() {
 
             {screen === "game" && (
                 <section className="cryptogram-menu">
-
                     <div className="cryptogram-play-screen">
-
                         {/* Game Header */}
-
                         <header className="cryptogram-game-header">
-
                             <div>
                                 <p className="cryptogram-game-eyebrow">
                                     PUZZLE SANCTUARY
                                 </p>
-
                                 <h1>Cryptogram</h1>
                             </div>
 
                             <div className="cryptogram-timer">
                                 <span>TIME</span>
-                                <strong>
-                                    {formatTime(secondsElapsed)}
-                                </strong>
+                                <strong>{formatTime(secondsElapsed)}</strong>
                             </div>
-
                         </header>
 
                         {/* Loading */}
-
                         {loading && (
                             <div className="cryptogram-loading">
                                 <div className="cryptogram-loading-spinner" />
-
                                 <h2>Getting a new cryptogram...</h2>
                             </div>
                         )}
 
                         {/* Error */}
-
                         {!loading && error && (
                             <div className="cryptogram-error">
-
                                 <h2>Couldn't Load Puzzle</h2>
-
                                 <p>{error}</p>
 
                                 <button
                                     type="button"
                                     className="cryptogram-game-button"
-                                    onClick={startNewGame}
+                                    onClick={() => startNewGame()}
                                 >
                                     Try Again
                                 </button>
@@ -744,22 +777,18 @@ export default function Cryptogram() {
                                 >
                                     Main Menu
                                 </button>
-
                             </div>
                         )}
 
                         {/* Actual Puzzle */}
-
                         {!loading && !error && puzzle && (
                             <>
-
                                 <div className="cryptogram-game-instructions">
                                     Select an encrypted letter, then enter
                                     your guess.
                                 </div>
 
                                 <div className="cryptogram-message-panel">
-
                                     <div className="cryptogram-message-label">
                                         DECODE THE MESSAGE
                                     </div>
@@ -774,13 +803,10 @@ export default function Cryptogram() {
                                                 — {puzzle.author}
                                             </p>
                                         )}
-
                                 </div>
 
                                 {/* Selection and Controls */}
-
                                 <div className="cryptogram-game-controls">
-
                                     <p>
                                         {selectedCipherLetter ? (
                                             <>
@@ -788,7 +814,6 @@ export default function Cryptogram() {
                                                 <strong>
                                                     {selectedCipherLetter}
                                                 </strong>
-
                                                 {isMobile
                                                     ? " — choose your answer below."
                                                     : " — type your guess."}
@@ -807,57 +832,50 @@ export default function Cryptogram() {
                                     >
                                         Give Up
                                     </button>
-
                                 </div>
 
                                 {/* Mobile Keyboard */}
-
                                 {isMobile && (
                                     <div className="cryptogram-mobile-keyboard">
-
                                         <div className="cryptogram-keyboard-title">
                                             LETTER KEYBOARD
                                         </div>
 
-                                        {KEYBOARD_ROWS.map(
-                                            (row, rowIndex) => (
-                                                <div
-                                                    className="cryptogram-keyboard-row"
-                                                    key={rowIndex}
-                                                >
-                                                    {row.split("").map(
-                                                        (letter) => (
-                                                            <button
-                                                                type="button"
-                                                                key={letter}
-                                                                className="cryptogram-keyboard-key"
-                                                                onClick={() => {
-                                                                    if (selectedCipherLetter) {
-                                                                        handleGuess(
-                                                                            selectedCipherLetter,
-                                                                            letter
-                                                                        );
-                                                                    }
-                                                                }}
-                                                                disabled={!selectedCipherLetter}
-                                                            >
-                                                                {letter}
-                                                            </button>
-                                                        )
-                                                    )}
-                                                </div>
-                                            )
-                                        )}
+                                        {KEYBOARD_ROWS.map((row, rowIndex) => (
+                                            <div
+                                                className="cryptogram-keyboard-row"
+                                                key={rowIndex}
+                                            >
+                                                {row.split("").map((letter) => (
+                                                    <button
+                                                        type="button"
+                                                        key={letter}
+                                                        className="cryptogram-keyboard-key"
+                                                        onClick={() => {
+                                                            if (selectedCipherLetter) {
+                                                                handleGuess(
+                                                                    selectedCipherLetter,
+                                                                    letter
+                                                                );
+                                                            }
+                                                        }}
+                                                        disabled={!selectedCipherLetter}
+                                                    >
+                                                        {letter}
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        ))}
 
                                         <div className="cryptogram-keyboard-actions">
-
                                             <button
                                                 type="button"
                                                 className="cryptogram-keyboard-action"
                                                 onClick={clearSelectedGuess}
                                                 disabled={
                                                     !selectedCipherLetter ||
-                                                    !guesses[selectedCipherLetter]
+                                                    !guesses[selectedCipherLetter] ||
+                                                    givenLetters.includes(selectedCipherLetter)
                                                 }
                                             >
                                                 Clear Guess
@@ -872,23 +890,18 @@ export default function Cryptogram() {
                                             >
                                                 Done
                                             </button>
-
                                         </div>
-
                                     </div>
                                 )}
 
                                 {!isMobile && (
                                     <p className="cryptogram-desktop-hint">
-                                        Use Backspace to erase a guess.
-                                        Use the Left and Right Arrow keys
-                                        to navigate.
+                                        Use Backspace to erase a guess. Use the
+                                        Left and Right Arrow keys to navigate.
                                     </p>
                                 )}
-
                             </>
                         )}
-
                     </div>
 
                     {/* ========================================
@@ -897,25 +910,22 @@ export default function Cryptogram() {
 
                     {showGiveUpConfirm && !result && (
                         <div className="cryptogram-modal-backdrop">
-
                             <div
                                 className="cryptogram-modal-card"
                                 role="dialog"
                                 aria-modal="true"
                                 aria-labelledby="cryptogram-give-up-title"
                             >
-
                                 <h2 id="cryptogram-give-up-title">
                                     Give Up?
                                 </h2>
 
                                 <p>
-                                    Are you sure you want to reveal
-                                    the correct answer?
+                                    Are you sure you want to reveal the
+                                    correct answer?
                                 </p>
 
                                 <div className="cryptogram-modal-buttons">
-
                                     <button
                                         type="button"
                                         className="cryptogram-game-button cryptogram-cancel-button"
@@ -937,11 +947,8 @@ export default function Cryptogram() {
                                     >
                                         Reveal Answer
                                     </button>
-
                                 </div>
-
                             </div>
-
                         </div>
                     )}
 
@@ -951,14 +958,12 @@ export default function Cryptogram() {
 
                     {result && puzzle && (
                         <div className="cryptogram-modal-backdrop">
-
                             <div
                                 className="cryptogram-modal-card cryptogram-result-card"
                                 role="dialog"
                                 aria-modal="true"
                                 aria-labelledby="cryptogram-result-title"
                             >
-
                                 <div className="cryptogram-result-icon">
                                     {result === "completed" ? "✓" : "?"}
                                 </div>
@@ -976,24 +981,20 @@ export default function Cryptogram() {
                                 </p>
 
                                 <div className="cryptogram-correct-answer">
-
                                     <span>CORRECT ANSWER</span>
-
                                     <p>{puzzle.quote}</p>
 
                                     {puzzle.author &&
                                         puzzle.author !== "Unknown" && (
                                             <small>— {puzzle.author}</small>
                                         )}
-
                                 </div>
 
                                 <div className="cryptogram-modal-buttons">
-
                                     <button
                                         type="button"
                                         className="cryptogram-game-button cryptogram-play-again-button"
-                                        onClick={startNewGame}
+                                        onClick={() => startNewGame()}
                                     >
                                         Play Again
                                     </button>
@@ -1005,17 +1006,12 @@ export default function Cryptogram() {
                                     >
                                         Main Menu
                                     </button>
-
                                 </div>
-
                             </div>
-
                         </div>
                     )}
-
                 </section>
             )}
-
         </main>
     );
 }

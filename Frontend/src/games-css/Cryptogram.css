@@ -1076,6 +1076,19 @@
 }
 
 /* ========================================
+   EASY MODE GIVEN LETTERS
+======================================== */
+
+.cryptogram-letter-cell.is-given,
+.cryptogram-letter-cell.is-given:hover,
+.cryptogram-letter-cell.is-given:disabled {
+    background: #e7f5e8;
+    border-bottom: 3px solid #4ade80;
+    cursor: default;
+    opacity: 1;
+}
+
+/* ========================================
    TABLET RESPONSIVENESS
 ======================================== */
 

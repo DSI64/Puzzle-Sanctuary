@@ -8,14 +8,14 @@ import sudokuIcon from "../assets/sudoku-icon.png";
 import game2048 from "../assets/2048icon.svg";
 import solitaire from "../assets/solitaire.png";
 import colorSort from "../assets/colorSort.png";
-//import Cryptogram from "../assets/Cryptogram.png";
+import Cryptogram from "../assets/Cryptogram.png";
 
 function Puzzles() {
   const puzzles = [ //Gives the name, desciption, and the type of puzzle game it is
     {
       name: "Sliding Puzzle",
       description: "Rearrange and slide the pieces to reveal a picture!",
-      type: "Puzzle Type",
+      type: "Combination Puzzle",
       image: slidingPuzzle,
       path: "/puzzles/SlidingPuzzle",
     },
@@ -49,16 +49,16 @@ function Puzzles() {
     },
     {
       name: "Color Sort",
-      description: "Sort the colors and solve the puzzle!",
-      type: "",
+      description: "Sort the colors balls and to move to the next level!",
+      type: "Logic Puzzle",
       image: colorSort,
       path: "/puzzles/ColorSort",
     },
     {
       name: "Cryptogram",
-      description: "",
-      type: "",
-      image: puzzlePlaceholder,
+      description: "Decode the secret message by figuring out which letter stands for which in a scrambled quote.",
+      type: "Logic Puzzle",
+      image: Cryptogram,
       path: "/puzzles/Cryptogram",
     },
     {
