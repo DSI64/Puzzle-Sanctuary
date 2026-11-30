@@ -442,6 +442,7 @@
 /* Decoration animations */
 
 @keyframes slidingPuzzleLeafFloat {
+
   0%,
   100% {
     translate: 0 0;
@@ -455,6 +456,7 @@
 }
 
 @keyframes slidingPuzzleFlowerFloat {
+
   0%,
   100% {
     translate: 0 0;
@@ -466,6 +468,7 @@
 }
 
 @keyframes slidingPuzzleSparkle {
+
   0%,
   100% {
     opacity: 0.3;
@@ -1516,6 +1519,7 @@
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
   .slidingPuzzle-game *,
   .slidingPuzzle-game *::before,
   .slidingPuzzle-game *::after {
@@ -1536,16 +1540,12 @@
 .slidingPuzzle-game:has(.slidingPuzzle-title-screen),
 .slidingPuzzle-game:has(.slidingPuzzle-high-scores-screen) {
   background:
-    radial-gradient(
-      circle at 10% 90%,
+    radial-gradient(circle at 10% 90%,
       rgba(74, 222, 128, 0.10),
-      transparent 28%
-    ),
-    radial-gradient(
-      circle at 90% 10%,
+      transparent 28%),
+    radial-gradient(circle at 90% 10%,
       rgba(1, 121, 111, 0.08),
-      transparent 28%
-    ),
+      transparent 28%),
     linear-gradient(145deg, #ffffff, #f8fcf6);
   border: 3px solid #2f3e46;
   border-radius: 22px;
@@ -1728,7 +1728,7 @@
   box-sizing: border-box;
 }
 
-.slidingPuzzle-high-scores-screen > .page-label {
+.slidingPuzzle-high-scores-screen>.page-label {
   margin: 0 0 8px;
   color: #52796f;
   font-size: 12px;
@@ -1908,6 +1908,7 @@
 ======================================== */
 
 @media (max-width: 850px) {
+
   .slidingPuzzle-hub-screen,
   .slidingPuzzle-high-scores-screen {
     min-height: 0;
@@ -1920,6 +1921,7 @@
 ======================================== */
 
 @media (max-width: 600px) {
+
   .slidingPuzzle-game:has(.slidingPuzzle-title-screen),
   .slidingPuzzle-game:has(.slidingPuzzle-high-scores-screen) {
     border-width: 2px;

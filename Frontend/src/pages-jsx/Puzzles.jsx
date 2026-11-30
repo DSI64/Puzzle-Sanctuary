@@ -44,7 +44,7 @@ function Puzzles() {
       name: "Solitaire",
       description: "Sort a standard 52-card deck into four piles from Ace to King.",
       type: "Logic Puzzle",
-      image: solitaire, 
+      image: solitaire,
       path: "/puzzles/solitaire",
     },
     {

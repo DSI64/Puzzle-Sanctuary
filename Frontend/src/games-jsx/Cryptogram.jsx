@@ -408,8 +408,8 @@ export default function Cryptogram() {
         const hintedLetter = availableLetters.includes(selectedCipherLetter)
             ? selectedCipherLetter
             : availableLetters[
-                  Math.floor(Math.random() * availableLetters.length)
-              ];
+            Math.floor(Math.random() * availableLetters.length)
+            ];
 
         const correctLetter = solutionMap[hintedLetter];
         const nextGuesses = { ...guesses };
@@ -646,11 +646,9 @@ export default function Cryptogram() {
                         <button
                             type="button"
                             key={`${wordIndex}-${characterIndex}`}
-                            className={`cryptogram-letter-cell ${
-                                isSelected ? "is-selected" : ""
-                            } ${hasGuess ? "has-guess" : ""} ${
-                                isGiven ? "is-given" : ""
-                            }`}
+                            className={`cryptogram-letter-cell ${isSelected ? "is-selected" : ""
+                                } ${hasGuess ? "has-guess" : ""} ${isGiven ? "is-given" : ""
+                                }`}
                             onClick={() => {
                                 if (!isGiven) {
                                     setSelectedCipherLetter(character);
@@ -658,9 +656,8 @@ export default function Cryptogram() {
                             }}
                             disabled={isGiven}
                             aria-pressed={isSelected}
-                            aria-label={`Encrypted letter ${character}, ${
-                                guesses[character] || "no guess"
-                            } guessed${isGiven ? ", revealed clue" : ""}`}
+                            aria-label={`Encrypted letter ${character}, ${guesses[character] || "no guess"
+                                } guessed${isGiven ? ", revealed clue" : ""}`}
                         >
                             <span className="cryptogram-cipher-letter">
                                 {character}
