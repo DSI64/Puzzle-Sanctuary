@@ -1518,3 +1518,10 @@
         animation-duration: 2s;
     }
 }
+
+/* Remove decorative green bar from the main menu */
+
+.cryptogram-menu:has(.cryptogram-title-area)::before {
+    display: none;
+    content: none;
+}
