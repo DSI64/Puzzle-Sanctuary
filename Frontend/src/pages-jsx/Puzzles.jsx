@@ -62,10 +62,11 @@ function Puzzles() {
       path: "/puzzles/Cryptogram",
     },
     {
-      name: "",
-      description: "",
-      type: "",
+      name: "Cross Sums",
+      description: "Use number clues to complete every row and column.",
+      type: "Numbers Puzzle",
       image: puzzlePlaceholder,
+      path: "/puzzles/Kakuro",
     },
     {
       name: "",

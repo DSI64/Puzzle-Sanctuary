@@ -1,0 +1,596 @@
+/* ========================================
+   KAKURO PAGE
+======================================== */
+
+.kakuro-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px 20px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: #f7f4e9;
+
+  box-sizing: border-box;
+}
+
+/* ========================================
+   MAIN PANEL
+======================================== */
+
+.kakuro-panel {
+  width: 100%;
+  max-width: 1100px;
+  min-height: 650px;
+  padding: 50px 30px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(circle at 10% 90%,
+      rgba(74, 222, 128, 0.10),
+      transparent 28%),
+    radial-gradient(circle at 90% 10%,
+      rgba(1, 121, 111, 0.08),
+      transparent 28%),
+    linear-gradient(145deg,
+      #ffffff,
+      #f8fcf6);
+
+  border: 3px solid #2f3e46;
+  border-radius: 22px;
+
+  box-shadow:
+    0 12px 0 rgba(47, 62, 70, 0.08),
+    0 20px 40px rgba(47, 62, 70, 0.13),
+    inset 0 0 0 6px rgba(202, 210, 197, 0.15);
+
+  box-sizing: border-box;
+}
+
+/* ========================================
+   MENU CONTENT
+======================================== */
+
+.kakuro-menu-content {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+
+  position: relative;
+  z-index: 1;
+}
+
+/* ========================================
+   TITLE AREA
+======================================== */
+
+.kakuro-title-area {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Keep the original Kakuro title arrangement: logo on the left,
+   with the Puzzle Sanctuary label and game title beside it. */
+.kakuro-home-heading {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.kakuro-menu-logo {
+  width: 185px;
+  height: 185px;
+  flex: 0 0 185px;
+  padding: 5px;
+  overflow: hidden;
+
+  border: 3px solid #354f52;
+  border-radius: 18px;
+  background: #f7f4e9;
+  box-shadow: 0 7px 0 rgba(47, 62, 70, 0.12);
+
+  box-sizing: border-box;
+}
+
+.kakuro-menu-logo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.kakuro-home-title {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.kakuro-home-title .page-label {
+  margin: 0 0 8px;
+  color: #52796f;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+}
+
+.kakuro-title {
+  margin: 0;
+  color: #01796f;
+  font-size: clamp(46px, 6vw, 66px);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  line-height: 1.05;
+  text-align: left;
+  text-shadow: 2px 3px 0 rgba(74, 222, 128, 0.18);
+}
+
+.kakuro-title::after {
+  content: "";
+  display: block;
+  width: 78px;
+  height: 5px;
+  margin: 12px 0 0;
+  border-radius: 20px;
+  background: #4ade80;
+}
+
+.kakuro-home-subtitle {
+  margin-top: 10px;
+  color: #52796f;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 3.5px;
+}
+
+.kakuro-home-description {
+  margin: 0;
+  color: #405344;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ========================================
+   MENU BUTTONS
+======================================== */
+
+.kakuro-menu-buttons {
+  width: 100%;
+  max-width: 350px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kakuro-menu-button {
+  width: 100%;
+  min-height: 58px;
+  padding: 12px 20px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: #ffffff;
+  border: 2px solid #cad2c5;
+  border-radius: 13px;
+
+  color: #2f3e46;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 4px 0 #d5dfd0,
+    0 7px 12px rgba(47, 62, 70, 0.08);
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  box-sizing: border-box;
+}
+
+.kakuro-menu-button:hover {
+  background: #dde8d5;
+  border-color: #52796f;
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 7px 0 #cad2c5,
+    0 12px 18px rgba(47, 62, 70, 0.12);
+}
+
+.kakuro-menu-button:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.kakuro-menu-button:focus-visible {
+  outline: 3px solid #52796f;
+  outline-offset: 3px;
+}
+
+/* Play / Primary Button */
+
+.kakuro-play-button {
+  background: #4ade80;
+  border-color: #4ade80;
+  color: #183b2a;
+
+  box-shadow:
+    0 4px 0 #279a53,
+    0 7px 12px rgba(47, 62, 70, 0.10);
+}
+
+.kakuro-play-button:hover {
+  background: #5be88d;
+  border-color: #5be88d;
+  color: #183b2a;
+
+  box-shadow:
+    0 7px 0 #279a53,
+    0 12px 18px rgba(47, 62, 70, 0.13);
+}
+
+/* ========================================
+   SECONDARY SCREEN TITLES
+======================================== */
+
+.kakuro-screen-title {
+  margin: 0;
+
+  color: #01796f;
+  font-size: 42px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.kakuro-screen-title::after {
+  content: "";
+  display: block;
+  width: 65px;
+  height: 5px;
+
+  margin: 10px auto 0;
+
+  border-radius: 20px;
+  background: #4ade80;
+}
+
+.kakuro-screen-description {
+  max-width: 520px;
+  margin: -12px auto 0;
+
+  color: #405344;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ========================================
+   HOW TO PLAY
+======================================== */
+
+.kakuro-instructions-content {
+  width: 100%;
+  max-width: 760px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+
+  position: relative;
+  z-index: 1;
+}
+
+.kakuro-instructions {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.kakuro-instruction {
+  width: 100%;
+  min-height: 65px;
+  padding: 12px 16px;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  background: #f5f8f1;
+  border: 2px solid #d5dfd0;
+  border-radius: 12px;
+
+  box-sizing: border-box;
+}
+
+.kakuro-instruction > span {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 50%;
+  background: #4ade80;
+  color: #183b2a;
+
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.kakuro-instruction p {
+  margin: 0;
+
+  color: #405344;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.kakuro-controls-note {
+  width: 100%;
+  padding: 17px 20px;
+
+  background: #eef4e9;
+  border-left: 4px solid #4ade80;
+  border-radius: 10px;
+
+  box-sizing: border-box;
+}
+
+.kakuro-controls-note p {
+  margin: 5px 0;
+
+  color: #405344;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.kakuro-controls-note strong {
+  color: #01796f;
+}
+
+/* ========================================
+   TEMPORARY GAME DESTINATION
+======================================== */
+
+.kakuro-coming-soon {
+  width: 100%;
+  max-width: 620px;
+  padding: 30px 26px;
+
+  background: #f5f8f1;
+  border: 2px solid #d5dfd0;
+  border-radius: 16px;
+  text-align: center;
+
+  box-sizing: border-box;
+}
+
+.kakuro-coming-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 16px;
+  background: #e0f3e4;
+  color: #01796f;
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.kakuro-coming-soon h2 {
+  margin: 0 0 10px;
+  color: #01796f;
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+.kakuro-coming-soon p {
+  max-width: 460px;
+  margin: 0 auto;
+  color: #405344;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 750px) {
+  .kakuro-page {
+    padding: 20px 12px;
+  }
+
+  .kakuro-panel {
+    min-height: 600px;
+    padding: 35px 18px;
+  }
+
+  .kakuro-home-heading {
+    gap: 16px;
+  }
+
+  .kakuro-menu-logo {
+    width: 145px;
+    height: 145px;
+    flex-basis: 145px;
+  }
+
+  .kakuro-title {
+    font-size: clamp(38px, 6.5vw, 54px);
+  }
+
+  .kakuro-home-title .page-label {
+    font-size: 11px;
+    letter-spacing: 1.7px;
+  }
+
+  .kakuro-instructions-content {
+    gap: 22px;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+  .kakuro-menu-content {
+    gap: 30px;
+  }
+
+  .kakuro-instructions {
+    gap: 11px;
+  }
+
+  .kakuro-instruction {
+    padding: 11px 12px;
+  }
+
+  .kakuro-instruction p {
+    font-size: 13px;
+  }
+
+  .kakuro-screen-title {
+    font-size: 34px;
+  }
+}
+
+/* ========================================
+   VERY SMALL SCREENS
+======================================== */
+
+@media (max-width: 480px) {
+  .kakuro-page {
+    padding: 12px 8px;
+  }
+
+  .kakuro-panel {
+    min-height: 550px;
+    padding: 30px 12px;
+    border-width: 2px;
+  }
+
+  .kakuro-home-heading {
+    gap: 12px;
+  }
+
+  .kakuro-menu-logo {
+    width: 108px;
+    height: 108px;
+    flex-basis: 108px;
+    padding: 3px;
+    border-width: 2px;
+    border-radius: 13px;
+  }
+
+  .kakuro-home-title .page-label {
+    margin-bottom: 5px;
+    font-size: 9px;
+    letter-spacing: 1.1px;
+  }
+
+  .kakuro-title {
+    font-size: clamp(30px, 8vw, 40px);
+    letter-spacing: -1px;
+  }
+
+  .kakuro-title::after {
+    width: 64px;
+    height: 4px;
+    margin-top: 8px;
+  }
+
+  .kakuro-home-subtitle {
+    margin-top: 7px;
+    font-size: 11px;
+    letter-spacing: 2.2px;
+  }
+
+  .kakuro-home-description {
+    font-size: 13px;
+  }
+
+  .kakuro-menu-content {
+    gap: 27px;
+  }
+
+  .kakuro-screen-title {
+    font-size: 30px;
+  }
+
+  .kakuro-instruction {
+    gap: 10px;
+  }
+
+  .kakuro-instruction > span {
+    width: 29px;
+    height: 29px;
+    font-size: 14px;
+  }
+
+  .kakuro-instruction p {
+    font-size: 12px;
+  }
+
+  .kakuro-controls-note {
+    padding: 13px;
+  }
+
+  .kakuro-controls-note p {
+    font-size: 12px;
+  }
+
+  .kakuro-coming-soon {
+    padding: 24px 16px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .kakuro-menu-button {
+    transition: none;
+  }
+}
